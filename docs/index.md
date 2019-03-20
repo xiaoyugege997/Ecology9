@@ -7,7 +7,9 @@ title: 快速开始
 
 ### 1、安装 [Node.js](http://nodejs.cn/)、[yarn](https://yarnpkg.com/zh-Hans/docs/usage)
 
-### 2、注意事项
+### 2、获取仓库
+
+本仓库地址 https://gitee.com/ecloudstore/ecology-9-demo
 
 - 使用 git 获取本仓库的，请新建本地分支进行开发，不要在 master 分支直接开发提交
 
