@@ -72,18 +72,18 @@ $ yarn install
 
 ```js
 ns_demo001: {
-  entry: '../src4js/pc4ns/demo001/index.js',
-  entry4single: '../src4js/pc4ns/demo001/single.js',
-  entry4debug: '../src4js/pc4ns/demo001/debug.js',
-  buildPath: '../spa/nonstandard/demo001',
-  servedPath: '/spa/nonstandard/demo001/',
-  cssName: 'index.css',
-  jsName: 'index.js',
-  jsSingleName: 'index4single.js',
-  htmlName: 'index.html',
-  htmlTemplate: 'index.html',
-  library: 'weansDemo001',
-  libraryTarget: 'umd'
+  entry: '../src4js/pc4ns/demo001/index.js',           // build 模块打包主入口（生成 jsName 文件，全局模块名 library）
+  entry4single: '../src4js/pc4ns/demo001/single.js',   // build 单页打包入口，加载 index.js 并进行 render 到根节点
+  entry4debug: '../src4js/pc4ns/demo001/debug.js',     // start 热调试入口，类似 entry4single
+  buildPath: '../spa/nonstandard/demo001',             // build 打包生成文件目录
+  servedPath: '/spa/nonstandard/demo001/',             // build 生成文件对应服务器地址，一般为 buildPath/
+  cssName: 'index.css',                                // build 生成 entry 引入的相关模块 css 样式文件
+  jsName: 'index.js',                                  // build 生成 entry 对应压缩 js 文件
+  jsSingleName: 'index4single.js',                     // build 生成 entry4single 对应压缩 js 文件
+  htmlName: 'index.html',                              // start 热调试首页 html，打包模板
+  htmlTemplate: 'index.html',                          // build 生成 htmlTemplate 对应文件
+  library: 'weansDemo001',                             // build 生成 entry 的全局模块名
+  libraryTarget: 'umd'                                 // 模块导出类型
 }
 ```
 
