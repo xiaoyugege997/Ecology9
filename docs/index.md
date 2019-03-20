@@ -7,9 +7,17 @@ title: 快速开始
 
 ### 1、安装 [Node.js](http://nodejs.cn/)、[yarn](https://yarnpkg.com/zh-Hans/docs/usage)
 
-### 2、安装 node_modules 依赖模块
+### 2、注意事项
 
-进入端脚手架目录，执行 yarn install 安装依赖
+- 使用 git 获取本仓库的，请新建本地分支进行开发，不要在 master 分支直接开发提交
+
+- 也可拉取压缩包进行本地开发
+
+- 希望自己的开发的项目做为 Demo 分享给其他开发者的可以提交本地分支到远程，并提交 PR，有管理员审核通过后即可合并到主分支。感谢您的贡献！
+
+### 3、安装 node_modules 依赖模块
+
+进入端脚手架目录 `src4js-pctool-v1`，执行 yarn install 安装依赖
 
 [install 安装遇到问题？点击查看解决办法](#/demo/doc/qa)
 
