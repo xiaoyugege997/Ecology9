@@ -16,7 +16,6 @@ const WeaLogViewComp = WeaLogView.Component;
 export default class BaseForm extends React.Component {
   componentDidMount() {
     const { baseFormStore } = this.props;
-    console.log('baseFormStore', baseFormStore)
     baseFormStore.doInit();
   }
 

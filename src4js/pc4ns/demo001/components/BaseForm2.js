@@ -24,7 +24,6 @@ const baseFormStore = new BaseFormStore();
 export default class BaseForm extends React.Component {
   componentWillMount() {
     const { form } = baseFormStore;
-    console.log(11, toJS(data.condition))
     form.initFormFields(toJS(data.condition));
   }
 
