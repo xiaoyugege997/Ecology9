@@ -1,0 +1,58 @@
+package com.pcdemo.web;
+
+import com.alibaba.fastjson.JSONObject;
+import com.engine.common.util.ParamUtil;
+import com.engine.common.util.ServiceUtil;
+import com.pcdemo.service.PCDemoService;
+import com.pcdemo.service.impl.PCDemoServiceImpl;
+import weaver.hrm.User;
+
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.MediaType;
+import java.util.HashMap;
+import java.util.Map;
+
+/*
+ * @Author      :wyl
+ * @Date        :2019/3/21  17:48
+ * @Version 1.0 :
+ * @Description :
+ **/
+public class PCDemoAction {
+
+    private PCDemoService getService(User user) {
+        return (PCDemoServiceImpl) ServiceUtil.getService(PCDemoServiceImpl.class, user);
+    }
+
+    /**
+     * 获取表单的demo
+     * @param request
+     * @param response
+     * @return
+     */
+    @GET
+    @Path("/getFormDemo")
+    @Produces({MediaType.TEXT_PLAIN})
+    public String getFormDemo(@Context HttpServletRequest request, @Context HttpServletResponse response){
+        Map<String, Object> apidatas = new HashMap<String, Object>();
+        try {
+            //获取当前用户
+            weaver.hrm.User user = weaver.hrm.HrmUserVarify.getUser(request, response);
+            apidatas.putAll(getService(user).getFormDemo(ParamUtil.request2Map(request)));
+            apidatas.put("api_status", true);
+        } catch (Exception e) {
+            e.printStackTrace();
+            apidatas.put("api_status", false);
+            apidatas.put("api_errormsg", "catch exception : " + e.getMessage());
+        }
+        return JSONObject.toJSONString(apidatas);
+    }
+
+
+}
