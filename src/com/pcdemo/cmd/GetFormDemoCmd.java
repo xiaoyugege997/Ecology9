@@ -8,6 +8,8 @@ import com.api.browser.util.ConditionType;
 import com.engine.common.biz.AbstractCommonCommand;
 import com.engine.common.entity.BizLogContext;
 import com.engine.core.interceptor.CommandContext;
+import weaver.conn.RecordSet;
+import weaver.general.Util;
 import weaver.hrm.HrmUserVarify;
 import weaver.hrm.User;
 
@@ -48,36 +50,46 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
 
         ConditionFactory conditionFactory = new ConditionFactory(user);
 
-        List<SearchConditionItem> addItems = new ArrayList<SearchConditionItem>();
+        //输入框类
+        List<SearchConditionItem> inputItems = new ArrayList<SearchConditionItem>();
+        //日期时间类
+        List<SearchConditionItem> dateTimeItems = new ArrayList<SearchConditionItem>();
+        //选择框类
+        List<SearchConditionItem> selectItems = new ArrayList<SearchConditionItem>();
+        //其他
+        List<SearchConditionItem> otherItems = new ArrayList<SearchConditionItem>();
+
 
         List<SearchConditionGroup> addGroups = new ArrayList<SearchConditionGroup>();
 
-
+        /**
+         *输入框类
+         */
         //文本框设置
         //SearchConditionItem demo_input = new SearchConditionItem(ConditionType.INPUT,"文本框",new String[]{"demo_input"});
         //创建SearchConditionItem工厂方法
-        SearchConditionItem demo_input = conditionFactory.createCondition(ConditionType.INPUT,502327, "demo_input");
-        demo_input.setColSpan(2);
-        demo_input.setFieldcol(12);
+        SearchConditionItem demo_input = conditionFactory.createCondition(ConditionType.INPUT,502327, "input");
+        demo_input.setColSpan(2);//定义一行显示条件数，默认值为2,当值为1时标识该条件单独占一行
+        demo_input.setFieldcol(12);	//条件输入框所占宽度，默认值18
         demo_input.setViewAttr(3);  //	 编辑权限  1：只读，2：可编辑， 3：必填   默认2
         demo_input.setLength(10);    //  设置输入长度
         demo_input.setLabel("文本输入框"); //设置文本值  这个将覆盖多语言标签的值
         demo_input.setRules("required"); //设置字段填入规则
         demo_input.setValue("我是默认值"); //这里设置数据的默认值，开发可以通过从数据库取出数据传入
-        addItems.add(demo_input);
+        inputItems.add(demo_input);
 
         //整数
-        SearchConditionItem demo_inputnumber = conditionFactory.createCondition(ConditionType.INPUTNUMBER,502327, "demo_inputnumber");
+        SearchConditionItem demo_inputnumber = conditionFactory.createCondition(ConditionType.INPUTNUMBER,502327, "inputNumber");
         demo_inputnumber.setColSpan(2);
         demo_inputnumber.setFieldcol(12);
         demo_inputnumber.setViewAttr(3);  //
         demo_inputnumber.setLabel("数字输入框");
         demo_inputnumber.setRules("required"); //设置字段填入规则
-        addItems.add(demo_inputnumber);
+        inputItems.add(demo_inputnumber);
 
 
         //密码框设置
-        SearchConditionItem demo_password = conditionFactory.createCondition(ConditionType.PASSWORD,502327,"demo_password");
+        SearchConditionItem demo_password = conditionFactory.createCondition(ConditionType.PASSWORD,502327,"password");
         demo_password.setColSpan(2);
         demo_password.setFieldcol(12);
         demo_password.setViewAttr(3);
@@ -85,32 +97,111 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_password.setRules("required");
         demo_password.setIsQuickSearch(true);
         demo_password.setValue("");
-        addItems.add(demo_password);
+        inputItems.add(demo_password);
 
 
         //密码框设置
-        SearchConditionItem demo_inputsearch = conditionFactory.createCondition(ConditionType.INPUTSEARCH,502327,"demo_inputsearch");
+        SearchConditionItem demo_inputsearch = conditionFactory.createCondition(ConditionType.INPUTSEARCH,502327,"inputSearch");
         demo_inputsearch.setColSpan(2);
         demo_inputsearch.setFieldcol(12);
         demo_inputsearch.setViewAttr(3);
         demo_inputsearch.setLabel("带放大镜输入框");
         demo_inputsearch.setRules("required");
         demo_inputsearch.setIsQuickSearch(true);
-        addItems.add(demo_inputsearch);
+        inputItems.add(demo_inputsearch);
 
         //多行文本框设置
-        SearchConditionItem demo_textarea = conditionFactory.createCondition(ConditionType.TEXTAREA,502327, "demo_textarea");
+        SearchConditionItem demo_textarea = conditionFactory.createCondition(ConditionType.TEXTAREA,502327, "textarea");
         demo_textarea.setColSpan(2);
         demo_textarea.setFieldcol(12);
         demo_textarea.setLabelcol(6);
         demo_inputsearch.setViewAttr(3);
         demo_textarea.setIsQuickSearch(true);
         demo_textarea.setLabel("多行文本框");
-        addItems.add(demo_textarea);
+        inputItems.add(demo_textarea);
+
+        //浏览按钮
+        SearchConditionItem demo_browser = conditionFactory.createCondition(ConditionType.BROWSER,502327,"browser","17");
+        demo_browser.setValue("demo_browser");
+        demo_browser.setColSpan(2);
+        demo_browser.setFieldcol(12);
+        demo_browser.setLabelcol(6);
+        demo_browser.setIsQuickSearch(false);
+        demo_browser.setLabel("浏览按钮");
+        demo_browser.setRules("required|string");
+        inputItems.add(demo_browser);
+
+        //富文本框
+        SearchConditionItem demo_richtext = conditionFactory.createCondition(ConditionType.RICHTEXT,502327, "richText");
+        demo_richtext.setColSpan(2);
+        demo_richtext.setFieldcol(12);
+        demo_richtext.setLabelcol(6);
+        demo_richtext.setViewAttr(2);
+        demo_richtext.setLabel("富文本");
+        inputItems.add(demo_richtext);
+
+        addGroups.add(new SearchConditionGroup("输入框类",true,inputItems));
+
+
+        /**
+         *时间日期类
+         */
+        //日期格式
+        SearchConditionItem demo_datepicker = conditionFactory.createCondition(ConditionType.DATEPICKER,502327,"datePicker");
+        demo_datepicker.setColSpan(2);
+        demo_datepicker.setFieldcol(12);
+        demo_datepicker.setLabelcol(6);
+        demo_datepicker.setViewAttr(3);
+        demo_datepicker.setIsQuickSearch(true);
+        demo_datepicker.setLabel("日期");
+        demo_datepicker.setRules("required");
+        dateTimeItems.add(demo_datepicker);
+
+        //日期组合
+        SearchConditionItem demo_dategroup = conditionFactory.createCondition(ConditionType.DATE,502327,"dateGroup");
+        demo_dategroup.setColSpan(2);
+        demo_dategroup.setFieldcol(12);
+        demo_dategroup.setLabelcol(6);
+        demo_dategroup.setViewAttr(3);
+        demo_dategroup.setIsQuickSearch(true);
+        demo_dategroup.setLabel("日期组合");
+        demo_dategroup.setRules("required");
+        dateTimeItems.add(demo_dategroup);
+
+        //日期区间
+        SearchConditionItem demo_rangepicker = conditionFactory.createCondition(ConditionType.TIMEPICKER,502327,new String[]{"resourcename1","resourcename2"});
+        demo_rangepicker.setColSpan(2);
+        demo_rangepicker.setFieldcol(12);
+        demo_rangepicker.setLabelcol(6);
+        demo_rangepicker.setViewAttr(3);
+        demo_rangepicker.setLabel("日期区间");
+        demo_rangepicker.setRules("required");
+        dateTimeItems.add(demo_rangepicker);
+
+        //时间区间
+        SearchConditionItem demo_timepicker = conditionFactory.createCondition(ConditionType.TIMERANGEPICKER,502327,new String[]{"seclevel1","seclevel2"});
+        demo_timepicker.setColSpan(2);
+        demo_timepicker.setFieldcol(12);
+        demo_timepicker.setLabelcol(6);
+        demo_timepicker.setViewAttr(3);
+        demo_timepicker.setLabel("时间区间");
+        demo_timepicker.setRules("required");
+        dateTimeItems.add(demo_timepicker);
+
+        //时间选择断
+        SearchConditionItem demo_period = conditionFactory.createCondition(ConditionType.PERIOD,502327,new String[]{"startTime","endTime"});
+        demo_period.setColSpan(2);
+        demo_period.setFieldcol(12);
+        demo_period.setLabelcol(6);
+        demo_period.setViewAttr(3);
+        demo_period.setLabel("时间区间");
+        demo_period.setRules("required");
+        demo_period.setValue(new int[]{0,23});
+        dateTimeItems.add(demo_period);
 
         //联动组件
         //设置主值
-        SearchConditionItem demo_selectlinkage = conditionFactory.createCondition(ConditionType.SELECT_LINKAGE,502327, "demo_selectlinkage");
+        SearchConditionItem demo_selectlinkage = conditionFactory.createCondition(ConditionType.SELECT_LINKAGE,502327, new String[]{"seclevellink1","seclevellink2"});
 
         //设置选项值
         List<SearchConditionOption> selectlinkage_options = new ArrayList <>();  //设置联动
@@ -124,8 +215,8 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_selectlinkage.setOptions(selectlinkage_options);
 
         //设置被联动出来的值
-        SearchConditionItem demo_selectlinkage_0 = conditionFactory.createCondition(ConditionType.INPUT,502327,"demo_selectlinkage_0");
-        SearchConditionItem demo_selectlinkage_1 = conditionFactory.createCondition(ConditionType.CHECKBOX,502327,"demo_selectlinkage_1");
+        SearchConditionItem demo_selectlinkage_0 = conditionFactory.createCondition(ConditionType.INPUT,502327,"INPUT");
+        SearchConditionItem demo_selectlinkage_1 = conditionFactory.createCondition(ConditionType.CHECKBOX,502327,"CHECKBOX");
         SearchConditionItem demo_selectlinkage_2 = conditionFactory.createCondition(ConditionType.RANGEPICKER,502327,new String[]{"start","end"});
         Map<String,SearchConditionItem> map1 = new HashMap<>();
         map1.put("1",demo_selectlinkage_0);
@@ -138,90 +229,16 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_inputsearch.setViewAttr(3);
         demo_selectlinkage.setSelectLinkageDatas(map1);
         demo_selectlinkage.setLabel("联动组件");
-        addItems.add(demo_selectlinkage);
+        dateTimeItems.add(demo_selectlinkage);
+
+        addGroups.add(new SearchConditionGroup("日期时间类",true,dateTimeItems));
 
 
-        //日期格式
-        SearchConditionItem demo_datepicker = conditionFactory.createCondition(ConditionType.DATEPICKER,502327,"demo_datepicker");
-        demo_datepicker.setColSpan(2);
-        demo_datepicker.setFieldcol(12);
-        demo_datepicker.setLabelcol(6);
-        demo_datepicker.setViewAttr(3);
-        demo_datepicker.setIsQuickSearch(true);
-        demo_datepicker.setLabel("日期");
-        demo_datepicker.setRules("required");
-        addItems.add(demo_datepicker);
-
-        //日期组合
-        SearchConditionItem demo_dategroup = conditionFactory.createCondition(ConditionType.DATE,502327,"demo_dategroup");
-        demo_dategroup.setColSpan(2);
-        demo_dategroup.setFieldcol(12);
-        demo_dategroup.setLabelcol(6);
-        demo_dategroup.setViewAttr(3);
-        demo_dategroup.setIsQuickSearch(true);
-        demo_dategroup.setLabel("日期组合");
-        demo_dategroup.setRules("required");
-        addItems.add(demo_dategroup);
-
-        //日期区间
-        SearchConditionItem demo_rangepicker = conditionFactory.createCondition(ConditionType.TIMEPICKER,502327,new String[]{"demo_rangepicker_1","demo_rangepicker_2"});
-        demo_rangepicker.setColSpan(2);
-        demo_rangepicker.setFieldcol(12);
-        demo_rangepicker.setLabelcol(6);
-        demo_rangepicker.setViewAttr(3);
-        demo_rangepicker.setLabel("日期区间");
-        demo_rangepicker.setRules("required");
-        addItems.add(demo_rangepicker);
-
-        //时间区间
-        SearchConditionItem demo_timepicker = conditionFactory.createCondition(ConditionType.TIMERANGEPICKER,502327,new String[]{"demo_timepicker_1","demo_timepicker_2"});
-        demo_timepicker.setColSpan(2);
-        demo_timepicker.setFieldcol(12);
-        demo_timepicker.setLabelcol(6);
-        demo_timepicker.setViewAttr(3);
-        demo_timepicker.setLabel("时间区间");
-        demo_timepicker.setRules("required");
-        addItems.add(demo_timepicker);
-
-        //安全级别
-        SearchConditionItem demo_scope =  conditionFactory.createCondition(ConditionType.SCOPE,502327,new String[]{"demo_scope_seclevel","demo_scope_seclevelTo"});
-        demo_scope.setColSpan(2);
-        demo_scope.setFieldcol(12);
-        demo_scope.setLabelcol(6);
-        demo_scope.setEndValue("100");
-        demo_scope.setIsQuickSearch(false);
-        demo_scope.setLabel("安全级别");
-        demo_scope.setStartValue("0");
-        demo_scope.setPrecision(0);
-        demo_scope.setMin("[0,10]");
-        demo_scope.setRules("scopeRequired");
-        addItems.add(demo_scope);
-
-        //浏览按钮
-        SearchConditionItem demo_browser = conditionFactory.createCondition(ConditionType.TAGGROUP,502327,"demo_browser","17");
-        demo_browser.setValue("demo_browser");
-        demo_browser.setColSpan(2);
-        demo_browser.setFieldcol(12);
-        demo_browser.setLabelcol(6);
-        demo_browser.setIsQuickSearch(false);
-        demo_browser.setLabel("浏览按钮");
-        demo_browser.setRules("required|string");
-        addItems.add(demo_browser);
-
-        //人力资源
-        SearchConditionItem demo_taggroup = conditionFactory.createCondition(ConditionType.BROWSER,502327,"demo_taggroup","17");
-        demo_taggroup.setValue("demo_taggroup");
-        demo_taggroup.setColSpan(2);
-        demo_taggroup.setFieldcol(12);
-        demo_taggroup.setLabelcol(6);
-        demo_taggroup.setIsQuickSearch(false);
-        demo_taggroup.setLabel("标签组");
-        demo_taggroup.setRules("required|string");
-        addItems.add(demo_taggroup);
-
-
-        //check框
-        SearchConditionItem demo_select = conditionFactory.createCondition(ConditionType.SELECT,502327,"demo_select");
+        /**
+         * 选择框类
+         */
+        //下拉选择框类
+        SearchConditionItem demo_select = conditionFactory.createCondition(ConditionType.SELECT,502327,"SELECT");
         List<SearchConditionOption> selectOptions = new ArrayList <>();  //设置选项值
         selectOptions.add(new SearchConditionOption("0","",true));
         selectOptions.add(new SearchConditionOption("1","男"));
@@ -231,9 +248,20 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_select.setFieldcol(12);
         demo_select.setLabelcol(6);
         demo_select.setIsQuickSearch(false);
-        demo_select.setLabel("check框");
+        demo_select.setLabel("下拉选择框");
         demo_select.setRules("required");
-        addItems.add(demo_select);
+        selectItems.add(demo_select);
+
+        //check框
+        SearchConditionItem demo_checkbox = conditionFactory.createCondition(ConditionType.CHECKBOX,502327,"check");
+        demo_checkbox.setColSpan(2);
+        demo_checkbox.setFieldcol(12);
+        demo_checkbox.setLabelcol(6);
+        demo_checkbox.setViewAttr(3);
+        demo_checkbox.setIsQuickSearch(false);
+        demo_checkbox.setLabel("check框");
+        demo_checkbox.setRules("required");
+        selectItems.add(demo_checkbox);
 
 
         //switch框
@@ -241,23 +269,43 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_switch.setColSpan(2);
         demo_switch.setFieldcol(12);
         demo_switch.setLabelcol(6);
+        demo_checkbox.setViewAttr(3);
         demo_switch.setIsQuickSearch(false);
         demo_switch.setLabel("switch框");
         demo_switch.setRules("required");
-        addItems.add(demo_switch);
+        selectItems.add(demo_switch);
 
-        //时间段选择
-        SearchConditionItem demo_period = conditionFactory.createCondition(ConditionType.PERIOD,502327, new String[]{"demo_period_start","demo_period_end"});
-        demo_period.setColSpan(2);
-        demo_period.setFieldcol(12);
-        demo_period.setLabelcol(6);
-        demo_period.setIsQuickSearch(false);
-        demo_period.setLabel("时间段选择");
-        demo_period.setRules("required");
-        addItems.add(demo_period);
+        addGroups.add(new SearchConditionGroup("选择框类",true,selectItems));
+
+
+        /**
+         * 其他
+         */
+        //安全级别
+        SearchConditionItem demo_scope =  conditionFactory.createCondition(ConditionType.SCOPE,502327,new String[]{"seclevel","seclevelTo"});
+        demo_scope.setColSpan(2);
+        demo_scope.setFieldcol(12);
+        demo_scope.setLabelcol(6);
+        demo_scope.setEndValue("100");
+        demo_scope.setIsQuickSearch(false);
+        demo_scope.setLabel("安全级别");
+        demo_scope.setStartValue("0");
+        demo_scope.setPrecision(0);
+        demo_scope.setRules("scopeRequired");
+        otherItems.add(demo_scope);
+
+
+        //颜色选择器
+        SearchConditionItem demo_colorpicker = conditionFactory.createCondition(ConditionType.COLORPICKER,502327, "colorPicker");
+        demo_colorpicker.setColSpan(2);
+        demo_colorpicker.setFieldcol(12);
+        demo_colorpicker.setLabelcol(6);
+        demo_colorpicker.setViewAttr(2);
+        demo_colorpicker.setLabel("颜色选择");
+        otherItems.add(demo_colorpicker);
 
         //附件上传
-        SearchConditionItem demo_upload = conditionFactory.createCondition(ConditionType.UPLOAD,502327, "demo_upload");
+        SearchConditionItem demo_upload = conditionFactory.createCondition(ConditionType.UPLOAD,502327, "upload");
         demo_upload.setColSpan(2);
         demo_upload.setFieldcol(12);
         demo_upload.setLabelcol(6);
@@ -266,43 +314,23 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_upload.setRules("required");
         demo_upload.setUploadUrl("/api/doc/upload/uploadFile");
         demo_upload.setCategory("string");
-        addItems.add(demo_upload);
+        otherItems.add(demo_upload);
 
+        //人力资源
+        SearchConditionItem demo_taggroup = conditionFactory.createCondition(ConditionType.TAGGROUP,502327,"tagGroup","17");
+        demo_taggroup.setValue("demo_taggroup");
+        demo_taggroup.setColSpan(2);
+        demo_taggroup.setFieldcol(12);
+        demo_taggroup.setLabelcol(6);
+        demo_taggroup.setIsQuickSearch(false);
+        demo_taggroup.setLabel("标签组");
+        demo_taggroup.setRules("required|string");
+        otherItems.add(demo_taggroup);
+        addGroups.add(new SearchConditionGroup("其他",true,otherItems));
 
-        //颜色选择器
-        SearchConditionItem demo_colorpicker = conditionFactory.createCondition(ConditionType.COLORPICKER,502327, "demo_colorpicker",true);
-        demo_colorpicker.setColSpan(2);
-        demo_colorpicker.setFieldcol(12);
-        demo_colorpicker.setLabelcol(6);
-        demo_colorpicker.setViewAttr(2);
-        demo_colorpicker.setLabel("颜色选择");
-        addItems.add(demo_colorpicker);
-
-        //描述
-        SearchConditionItem demo_description = conditionFactory.createCondition(ConditionType.DESCRIPTION,502327, "demo_description");
-        demo_description.setColSpan(2);
-        demo_description.setFieldcol(12);
-        demo_description.setLabelcol(6);
-        demo_description.setViewAttr(2);
-        demo_description.setValue("这是单纯的描述文本");
-        demo_description.setLabel("描述");
-        addItems.add(demo_description);
-
-        //富文本框
-        SearchConditionItem demo_richtext = conditionFactory.createCondition(ConditionType.RICHTEXT,502327, "demo_richtext");
-        demo_richtext.setColSpan(2);
-        demo_richtext.setFieldcol(12);
-        demo_richtext.setLabelcol(6);
-        demo_richtext.setViewAttr(2);
-        demo_richtext.setLabel("富文本");
-        addItems.add(demo_richtext);
-
-
-        addGroups.add(new SearchConditionGroup("demo表单",true,addItems));
-        apidatas.put("items", addGroups );
+        apidatas.put("condition", addGroups );
 
         return apidatas;
     }
-
 
 }
