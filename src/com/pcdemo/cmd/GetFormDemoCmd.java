@@ -40,6 +40,10 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
     public Map<String, Object> execute(CommandContext commandContext) {
 
         Map<String, Object> apidatas = new HashMap<String, Object>();
+
+        /**
+         * 判断用户是否有权限
+         */
         if(!HrmUserVarify.checkUserRight("LogView:View", user)){
             apidatas.put("hasRight", false);
             return apidatas;
