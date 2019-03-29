@@ -3,7 +3,8 @@ import Route from 'react-router/lib/Route';
 import { WeaLocaleProvider } from 'ecCom'
 
 import BaseForm from './components/BaseForm';
-import BaseForm2 from './components/BaseForm2';
+import BaseTable from './components/BaseTable';
+import EditTable from './components/EditTable';
 import stores from './stores';
 import './style';
 
@@ -18,7 +19,8 @@ const Home = props => props.children;
 const Routes = (
   <Route key='ns_demo001' path='ns_demo001' onEnter={getLocaleLabel} component={Home}>
     <Route key='baseForm' path='baseForm' component={BaseForm} />
-    <Route key='baseForm2' path='baseForm2' component={BaseForm2} />
+    <Route key='baseTable' path='baseTable' component={BaseTable} />
+    <Route key='editTable' path='editTable' component={EditTable} />
   </Route>
 );
 
