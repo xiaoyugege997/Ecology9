@@ -6,6 +6,7 @@ import { Button, Spin } from 'antd';
 import { WeaSwitch, WeaForm } from 'comsMobx';
 import { WeaTop, WeaSearchGroup, WeaRightMenu, WeaFormItem, WeaLocaleProvider, WeaNewScroll } from 'ecCom';
 
+import { getSearchs } from '../util'; // 渲染form数据的方法：因为多个页面都会使用，所以抽的公共方法在util中
 import data from './data/baseForm';
 const { condition } = data;
 
@@ -13,10 +14,6 @@ const getLabel = WeaLocaleProvider.getLabel;
 
 class BaseFormStore {
   @observable form = new WeaForm();
-  @action
-  getFormParams() {
-    return this.form.getFormParams();
-  }
 }
   
 const baseFormStore = new BaseFormStore();
@@ -26,45 +23,6 @@ export default class BaseForm extends React.Component {
   componentWillMount() {
     const { form } = baseFormStore;
     form.initFormFields(condition);
-  }
-
-  // 渲染form: 一般对form的渲染都统一使用该方法
-  getSearchs = () => {
-    const { form } = baseFormStore;
-    const { isFormInit } = form;
-    const formParams = form.getFormParams();
-    let group = [];
-    isFormInit && condition && condition.map(c =>{
-      let items = [];
-      c.items.map(fields => {
-        items.push({
-          com:(
-            <WeaFormItem
-              label={`${fields.label}`} // label 标签的文本
-              labelCol={{span: `${fields.labelcol}`}} // label标签占一行比例
-              wrapperCol={{span: `${fields.fieldcol}`}} // 右侧控件占一行比例
-              error={form.getError(fields)} // 错误提示: 处理表单中有必填项,保存的校验
-              tipPosition="bottom" // 错误提示的显示位置: top/bottom
-            >
-              <WeaSwitch
-                fieldConfig={fields}
-                form={form}
-                formParams={formParams}
-              />
-            </WeaFormItem>),
-          colSpan:1,
-        })
-      });
-      group.push(
-        <WeaSearchGroup
-          col={2} // 高级搜索列布局列数：这里2列显示
-          needTigger={true} // 是否开启收缩	
-          title={c.title} // 高级搜索标题
-          showGroup={c.defaultshow} // 是否开启面板
-          items={items} // 条目数组数据
-        />)
-    });
-    return group;
   }
 
   doSave = () => {
@@ -79,6 +37,7 @@ export default class BaseForm extends React.Component {
   }
   
   render() {
+    const { form } = baseFormStore;
     const btns = [ // 顶部按钮
       <Button
         type='primary'
@@ -118,7 +77,7 @@ export default class BaseForm extends React.Component {
           dropMenuProps={{ collectParams }} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
         >
           <WeaNewScroll height='100%'>
-            {this.getSearchs()}
+            {getSearchs(form, condition, 1)}
           </WeaNewScroll>
         </WeaTop>
       </WeaRightMenu>
