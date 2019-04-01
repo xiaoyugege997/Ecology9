@@ -15,7 +15,7 @@ title: 快速开始
 
 - 也可拉取压缩包进行本地开发
 
-- 希望自己的开发的项目做为 Demo 分享给其他开发者的可以提交本地分支到远程，并提交 PR，有管理员审核通过后即可合并到主分支。感谢您的贡献！
+- 希望自己的开发的项目做为 Demo 分享给其他开发者的可以提交本地分支到远程，并提交 PR，有管理员审核通过后即可合并到主分支。感谢您的贡献！[点击查看详细说明](#/demo/doc/index?id=7)
 
 ### 3、安装 node_modules 依赖模块
 
@@ -270,3 +270,44 @@ http {
     include servers/*;
 }
 ```
+
+## 七、分享 demo 到文档页
+
+- 为自己的项目添加 markdown 说明文档，格式要求如下
+
+`src4js/pc4ns/[demo目录名]/index.md`
+
+```md
+---
+title: demo001（标题不要过长）
+order: 0
+demos:
+  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/baseForm（预览地址）
+    title: 基础表单（标题）
+    order: 0
+  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/BaseTable
+    title: 基础表格
+    order: 1
+  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/EditTable
+    title: 可编辑表格
+    order: 2
+---
+
+## 基础表单 (统一使用二级标题)
+
+（详细说明）
+
+大概说明一下这个是那种使用情况，书写的注意事项，引用了哪些组件可以加链接到文档
+
+具体的文件说明可以直接链接指向仓库地址的某个文件，让跳转过去看源码注释
+
+## 基础表格
+
+
+## 可编辑表格
+
+```
+
+- 提交自己的本地分支到远程码云仓库
+- 提交 Pull Requests
+- 等待管理员审核通过后会更新到文档页
