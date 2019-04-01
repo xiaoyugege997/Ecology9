@@ -31,7 +31,7 @@ const Root = () => (
   <Provider {...allStore}>
     <Router history={history}>
       <Route name='root' breadcrumbName='根路由' path='/' component={Home}>
-        <IndexRedirect to='main/ns_demo001/index' />
+        <IndexRedirect to='main/ns_demo001/baseForm' />
         <Route name='main' breadcrumbName='入口' path='/main' component={Home}>
           { Module.Route }
         </Route>
