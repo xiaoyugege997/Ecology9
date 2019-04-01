@@ -24,7 +24,7 @@ export class BaseFormStore {
 
   @action // 获得form配置数据
   getBaseForm = () => {
-    API.getBaseForm().then(result => {
+    API.getBaseForm().then(action(result => {
       this.loading = false;
       this.hasRight = result.hasRight;
       if (result.hasRight) {
@@ -32,28 +32,29 @@ export class BaseFormStore {
         this.formDatas = result.items;
         this.form.initFormFields(result.items);
       }
-    });
+    }));
   }
 
   @action // 保存
   saveForm = (params) => {
-    this.form.validateForm().then(f=>{ // 表单的校验: 直接使用form的validateForm方法即可
-      console.log('f', f)
+    this.form.validateForm().then(action(f=>{ // 表单的校验: 直接使用form的validateForm方法即可
       if (f.isValid) { // 校验听过: 走保存接口
         this.saveLoading = true;
-        API.saveForm(params).then(result => {
-          this.saveLoading = false
-          if(result.api_status){ // 保存成功: 1、给出提示 2、刷新form数据
-            message.success(`${getLabel(18758,'保存成功')}`);
-            this.getBaseForm();
-          }else {
-            message.error(`${getLabel(22620,'保存失败')}`);
+        API.saveForm(params).then(action(
+          result => {
+            this.saveLoading = false
+            if(result.api_status){ // 保存成功: 1、给出提示 2、刷新form数据
+              message.success(`${getLabel(18758,'保存成功')}`);
+              this.getBaseForm();
+            }else {
+              message.error(`${getLabel(22620,'保存失败')}`);
+            }
           }
-        });
+        ));
       } else {
         f.showErrors();
       }
-    });
+    }));
   }
 
   @action
