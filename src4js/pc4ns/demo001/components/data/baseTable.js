@@ -107,7 +107,7 @@ export default {// 一下的配置均可参考antd的table配置
   // form: 高级搜索内部数据
   condition: [
     {
-      // title: "基本条件",
+      // title: "基本条件", // 不需要的时候不配置
       items: [
         {
           label: "自定义标题",

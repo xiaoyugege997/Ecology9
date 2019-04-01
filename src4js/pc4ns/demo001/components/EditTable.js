@@ -2,17 +2,33 @@ import React from 'react';
 import { inject, observer } from 'mobx-react';
 import { observable, action } from 'mobx';
 
+<<<<<<< HEAD
 import { Button, Modal } from 'antd';
 import { WeaSwitch, WeaForm } from 'comsMobx';
 import { WeaTop, WeaTab, WeaTable, WeaRightMenu, WeaDialog, WeaSearchGroup, WeaFormItem } from 'ecCom';
 
 import { getSearchs } from '../util'; // 渲染form数据的方法：因为多个页面都会使用，所以抽的公共方法在util中
 import data from './data/editTable'; // table数据
+=======
+import { Button } from 'antd';
+import { WeaForm } from 'comsMobx';
+import { WeaTop, WeaTab, WeaTable, WeaRightMenu, WeaDialog } from 'ecCom';
+
+import { getSearchs, doConfirm } from '../util';
+import data from './data/baseTable'; // table数据
+>>>>>>> master
 const { columns, dataSource, condition, dialogCondition } = data;
 
 class EditTableStore {
   @observable form = new WeaForm(); // 高级搜索form
   @observable dialogForm = new WeaForm(); // 新增编辑表单form
+<<<<<<< HEAD
+=======
+  @action
+  getFormParams() {
+    return this.form.getFormParams();
+  }
+>>>>>>> master
 }
   
 const editTableStore = new EditTableStore();
@@ -28,7 +44,10 @@ export default class BaseTable extends React.Component {
       visible: false, // 新增编辑Dialog显影
       selectedRowKeys: [], // table选择的key
       selectedRows: [], // table选择的行数据
+<<<<<<< HEAD
       dialogFormParams: {}, //内部处理数据(此处是因为没有使用后台，转化数据要内部处理下)
+=======
+>>>>>>> master
     }
   }
 
@@ -39,6 +58,7 @@ export default class BaseTable extends React.Component {
     dialogForm.initFormFields(dialogCondition);
   }
 
+<<<<<<< HEAD
   // 渲染form表单: 一般对form的渲染都统一使用该方法
   getSearchs = (form, condition, col, isCenter) => {
     const { isFormInit } = form;
@@ -127,6 +147,14 @@ export default class BaseTable extends React.Component {
     const formParams = form.getFormParams();
     let curDatas = this.state.datas;
     // 这里只是模拟下标题的过滤 -- 其他数据顾虑同理
+=======
+  // 高级搜索查询
+  onSearch = () => {
+    const { form, getFormParams } = editTableStore;
+    const formParams = getFormParams();
+    let curDatas = this.state.datas;
+    // 这里就模拟下标题的过滤
+>>>>>>> master
     if (formParams.title !== '') {
       curDatas = curDatas.filter(v => v.title.toUpperCase().indexOf(formParams.title.toUpperCase()) > -1);
     }
@@ -148,6 +176,7 @@ export default class BaseTable extends React.Component {
   // 新增
   onAdd = () => this.setState({ isCreate: true, visible: true })
 
+<<<<<<< HEAD
   // 编辑: 1、编辑弹框带出当前行数据
   onEdit = (record) => {
     const { title, nameId, name, order, statusId, status, flowId, flow } = record;
@@ -256,6 +285,19 @@ export default class BaseTable extends React.Component {
   onDialogCancel = () => {
     editTableStore.dialogForm.resetForm();
     this.setState({ visible: false });
+=======
+  // 删除
+  onDelete = () => {
+    doConfirm('确定删除吗?', () => {
+      const { selectedRowKeys, datas } = this.state;
+      const curDatas = datas.filter(v => selectedRowKeys.indexOf(v.key) < 0);
+      this.setState({ datas: curDatas });
+    });
+  }
+
+  onRowClick = (record, index) => {
+
+>>>>>>> master
   }
   
   render() {
@@ -319,11 +361,19 @@ export default class BaseTable extends React.Component {
               searchsBaseValue={form.getFormParams().title} // 外部input搜索值受控: 这里和高级搜索的title同步
             />
             <WeaTable
+<<<<<<< HEAD
               columns={this.getColumns()} // 表格列的配置描述
+=======
+              columns={columns} // 表格列的配置描述
+>>>>>>> master
               dataSource={datas} // 数据数组
               rowSelection={{ // 通过 rowSelection 对象表明需要行选择
                 onChange: (selectedRowKeys, selectedRows) => this.setState({ selectedRowKeys, selectedRows }),
               }}
+<<<<<<< HEAD
+=======
+              onRowClick={this.onRowClick.bind(this)} // 处理行点击事件
+>>>>>>> master
             />
           </WeaTop>
         </WeaRightMenu>
@@ -333,20 +383,33 @@ export default class BaseTable extends React.Component {
           icon='icon-coms-meeting' // Dialog顶部标题的图标
           iconBgcolor='#F14A2D' // Dialog顶部标题的图标的背景色
           visible={visible} // Dialog显影
+<<<<<<< HEAD
           buttons={[<Button type='primary' onClick={this.onSave}>保存</Button>,]} // Dialog 底部操作按钮
           onCancel={this.onDialogCancel} // 关闭 Dialog 时的回调函数
+=======
+          buttons={[<Button type='primary' onClick={this.doSave}>保存</Button>,]} // Dialog 底部操作按钮
+          onCancel={() => this.setState({ visible: false })} // 关闭 Dialog 时的回调函数
+>>>>>>> master
           moreBtn={{ // ‘更多’按钮参数配置, 具体参数使用查看 WeaMoreButton 文档
             datas: [{
               key: 'BTN_SAVE',
               icon: <i className='icon-coms-Preservation'/>,
               content : '保存',
+<<<<<<< HEAD
               onClick : this.onSave,
+=======
+              onClick : this.doSave,
+>>>>>>> master
             }],
             collectParams: collectParams
           }}
         >
           {// 弹框内部渲染数据
+<<<<<<< HEAD
             this.getSearchs(dialogForm, dialogCondition, 1, true)
+=======
+            getSearchs(dialogForm, dialogCondition, 1, true)
+>>>>>>> master
           }
         </WeaDialog>
       </div>
