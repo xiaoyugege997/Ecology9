@@ -1,7 +1,5 @@
-import { Spin, Modal } from 'antd';
-import { WeaSwitch, WeaForm } from 'comsMobx';
-import { WeaLocaleProvider, WeaAlertPage, WeaSearchGroup, WeaFormItem } from 'ecCom';
-const getLabel = WeaLocaleProvider.getLabel;
+import { WeaSwitch } from 'comsMobx';
+import { WeaSearchGroup, WeaFormItem } from 'ecCom';
 
 // 渲染form表单: 一般对form的渲染都统一使用该方法
 export const getSearchs = (form, condition, col, isCenter) => {
