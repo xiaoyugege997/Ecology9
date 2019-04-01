@@ -1,7 +1,7 @@
 ---
 title: demo001
 order: 0
-demo:
+demos:
   - path: /spa/nonstandard/demo001/index.html#/ns_demo001/baseForm
     title: 基础表单
     order: 0
