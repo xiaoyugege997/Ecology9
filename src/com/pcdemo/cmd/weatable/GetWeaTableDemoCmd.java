@@ -43,6 +43,7 @@ public class GetWeaTableDemoCmd extends AbstractCommonCommand<Map<String,Object>
             return apidatas;
         }
 
+        apidatas.put("hasRight", true);
         //返回消息结构体
         WeaResultMsg result = new WeaResultMsg(false);
 
@@ -92,8 +93,7 @@ public class GetWeaTableDemoCmd extends AbstractCommonCommand<Map<String,Object>
         }
 
 
-        apidatas.put("hasRight", true);
-        apidatas.put("api_status", true);
+
 
         return apidatas;
     }

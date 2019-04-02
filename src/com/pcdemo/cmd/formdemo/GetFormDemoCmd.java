@@ -39,18 +39,14 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
     @Override
     public Map<String, Object> execute(CommandContext commandContext) {
 
+        //定义返回数据
         Map<String, Object> apidatas = new HashMap<String, Object>();
-
-        /**
-         * 判断用户是否有权限
-         */
         if(!HrmUserVarify.checkUserRight("LogView:View", user)){
             apidatas.put("hasRight", false);
             return apidatas;
         }
 
         apidatas.put("hasRight", true);
-        apidatas.put("api_status", true);
 
         ConditionFactory conditionFactory = new ConditionFactory(user);
 
@@ -65,6 +61,8 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
 
 
         List<SearchConditionGroup> addGroups = new ArrayList<SearchConditionGroup>();
+
+        Map<String,String> map = getValue(); //获取数据
 
         /**
          *输入框类
@@ -337,4 +335,36 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         return apidatas;
     }
 
+
+
+    private Map<String,String> getValue(){
+
+        Map<String,String> result = new HashMap<>();
+
+        //查询数据
+        RecordSet recordSet = new RecordSet();
+        String sql = "select  top 1 * from ECOLOGY_PC_DEMO"; //这里默认取第一行
+        recordSet.executeQuery(sql);
+        while (recordSet.next()){
+            result.put("demo_input",Util.null2String(recordSet.getString("demo_input")));
+            result.put("demo_textarea", Util.null2String(recordSet.getString("demo_textarea")));
+            result.put("demo_select",Util.null2String(recordSet.getString("demo_select")));
+            result.put("demo_datepicker",Util.null2String(recordSet.getString("demo_datepicker")));
+            result.put("demo_timepicker",Util.null2String(recordSet.getString("demo_timepicker")));
+            result.put("demo_rangepicker",Util.null2String(recordSet.getString("demo_rangepicker")));
+            result.put("demo_browser",Util.null2String(recordSet.getString("demo_browser")));
+            result.put("demo_selectlinkage",Util.null2String(recordSet.getString("demo_selectlinkage")));
+            result.put("demo_checkbox",Util.null2String(recordSet.getString("demo_checkbox")));
+            result.put("demo_switch",Util.null2String(recordSet.getString("demo_switch")));
+            result.put("fromDate",Util.null2String(recordSet.getString("fromDate")));
+            result.put("toDate",Util.null2String(recordSet.getString("toDate")));
+            result.put("demo_resourceimg",Util.null2String(recordSet.getString("demo_resourceimg")));
+            result.put("demo_colorpicker",Util.null2String(recordSet.getString("demo_colorpicker")));
+            result.put("demo_upload",Util.null2String(recordSet.getString("demo_upload")));
+            result.put("demo_richtext",Util.null2String(recordSet.getString("demo_richtext")));
+            result.put("demo_radio",Util.null2String(recordSet.getString("demo_radio")));
+            result.put("demo_password",Util.null2String(recordSet.getString("demo_password")));
+        }
+        return result;
+    }
 }

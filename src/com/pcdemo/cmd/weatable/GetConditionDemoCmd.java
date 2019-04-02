@@ -46,7 +46,6 @@ public class GetConditionDemoCmd extends AbstractCommonCommand<Map<String,Object
         }
 
         apidatas.put("hasRight", true);
-        apidatas.put("api_status", true);
 
         ConditionFactory conditionFactory = new ConditionFactory(user);
 

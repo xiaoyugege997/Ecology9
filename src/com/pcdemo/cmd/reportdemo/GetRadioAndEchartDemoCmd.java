@@ -43,7 +43,6 @@ public class GetRadioAndEchartDemoCmd extends AbstractCommonCommand<Map<String,O
 
 
         apidatas.put("hasRight", true);
-        apidatas.put("api_status", true);
 
         List<SearchConditionItem> weaRadioGroup = new ArrayList<SearchConditionItem>();
 

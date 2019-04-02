@@ -34,31 +34,27 @@ public class SaveFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
 
         Map<String,Object> apidatas  = new HashMap<>();
 
-        /**
-         * 判断用户是否登录，未登录直接return
-         */
+
         if (null == user){
             apidatas.put("hasRight", false);
             return apidatas;
         }
+        apidatas.put("hasRight", true);
 
         /**
          * 获取表单页面参数
-         * 这里只取了两个表单的参数
+         * 这里只取了表单的有一个参数
          */
         String input =  Util.null2String(params.get("input"));
-        String inputNumber =  Util.null2String(params.get("inputNumber"));
 
         /**
          * 数据库操作的工具类
          */
         RecordSet recordSet = new RecordSet();
 
-        String sql = "insert into ECOLOGY_PC_DEMO  values (?,? )";
-        recordSet.executeUpdate(sql,UUID.randomUUID().toString(),input,inputNumber);
+        String sql = "insert into ECOLOGY_PC_DEMO (demo_input) values (?)";
+        recordSet.executeUpdate(sql,UUID.randomUUID().toString(),input);
 
-        apidatas.put("api_status",true);
-        apidatas.put("hasRight", true);
         return apidatas;
     }
 }

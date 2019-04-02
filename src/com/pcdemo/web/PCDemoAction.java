@@ -45,7 +45,7 @@ public class PCDemoAction {
         Map<String, Object> apidatas = new HashMap<String, Object>();
         try {
             //获取当前用户
-            weaver.hrm.User user = weaver.hrm.HrmUserVarify.getUser(request, response);
+            User user = HrmUserVarify.getUser(request, response);
             apidatas.putAll(getService(user).getFormDemo(ParamUtil.request2Map(request)));
             apidatas.put("api_status", true);
         } catch (Exception e) {
@@ -79,6 +79,57 @@ public class PCDemoAction {
         }
         return JSONObject.toJSONString(apidatas);
     }
+
+    /**
+     * 修改demo数据
+     * @param request
+     * @param response
+     * @return
+     */
+    @POST
+    @Path("/updateFormDemo")
+    @Produces({MediaType.TEXT_PLAIN})
+    public String updateFormDemo(@Context HttpServletRequest request, @Context HttpServletResponse response){
+        Map<String, Object> apidatas = new HashMap<String, Object>();
+        try {
+            //获取当前用户
+            User user = HrmUserVarify.getUser(request, response);
+            apidatas.putAll(getService(user).updateFormDemo(ParamUtil.request2Map(request)));
+            apidatas.put("api_status", true);
+        } catch (Exception e) {
+            e.printStackTrace();
+            apidatas.put("api_status", false);
+            apidatas.put("api_errormsg", "catch exception : " + e.getMessage());
+        }
+        return JSONObject.toJSONString(apidatas);
+    }
+
+
+    /**
+     * 修改demo数据
+     * @param request
+     * @param response
+     * @return
+     */
+    @POST
+    @Path("/deleteFormDemo")
+    @Produces({MediaType.TEXT_PLAIN})
+    public String deleteFormDemo(@Context HttpServletRequest request, @Context HttpServletResponse response){
+        Map<String, Object> apidatas = new HashMap<String, Object>();
+        try {
+            //获取当前用户
+            User user = HrmUserVarify.getUser(request, response);
+            apidatas.putAll(getService(user).updateFormDemo(ParamUtil.request2Map(request)));
+            apidatas.put("api_status", true);
+        } catch (Exception e) {
+            e.printStackTrace();
+            apidatas.put("api_status", false);
+            apidatas.put("api_errormsg", "catch exception : " + e.getMessage());
+        }
+        return JSONObject.toJSONString(apidatas);
+    }
+
+
 
     /**
      * 获取WeaRadioGroup条件组和WeaEchart图表
@@ -152,7 +203,6 @@ public class PCDemoAction {
         }
         return JSONObject.toJSONString(apidatas);
     }
-
 
 
 }

@@ -19,6 +19,21 @@ public interface PCDemoService {
     Map<String, Object> saveFormDemo(Map<String, Object> params);
 
     /**
+     * 保存form表单
+     * @param params
+     * @return
+     */
+    Map<String, Object> updateFormDemo(Map<String, Object> params);
+
+    /**
+     * 保存form表单
+     * @param params
+     * @return
+     */
+    Map<String, Object> deleteFormDemo(Map<String, Object> params);
+
+
+    /**
      *获取WeaRadioGroup条件组和WeaEchart图表
      * @param params
      * @return

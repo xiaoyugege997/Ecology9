@@ -2,7 +2,9 @@ package com.pcdemo.service.impl;
 
 import com.engine.core.impl.Service;
 import com.engine.demo.cmd.formdemo.SaveFormDemoCmd;
+import com.pcdemo.cmd.formdemo.DeleteFormDemoCmd;
 import com.pcdemo.cmd.formdemo.GetFormDemoCmd;
+import com.pcdemo.cmd.formdemo.UpdateFormDemoCmd;
 import com.pcdemo.cmd.reportdemo.GetRadioAndEchartDemoCmd;
 import com.pcdemo.cmd.weatable.GetConditionDemoCmd;
 import com.pcdemo.cmd.weatable.GetWeaTableDemoCmd;
@@ -27,6 +29,16 @@ public class PCDemoServiceImpl extends Service implements PCDemoService {
     @Override
     public Map<String, Object> saveFormDemo(Map<String, Object> params) {
         return commandExecutor.execute(new SaveFormDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> updateFormDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new UpdateFormDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> deleteFormDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new DeleteFormDemoCmd(user,params));
     }
 
     @Override
