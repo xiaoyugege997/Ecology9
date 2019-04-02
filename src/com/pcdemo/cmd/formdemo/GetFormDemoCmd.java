@@ -1,4 +1,4 @@
-package com.pcdemo.cmd;
+package com.pcdemo.cmd.formdemo;
 
 import com.api.browser.bean.SearchConditionGroup;
 import com.api.browser.bean.SearchConditionItem;

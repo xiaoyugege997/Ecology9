@@ -2,7 +2,10 @@ package com.pcdemo.service.impl;
 
 import com.engine.core.impl.Service;
 import com.engine.demo.cmd.formdemo.SaveFormDemoCmd;
-import com.pcdemo.cmd.GetFormDemoCmd;
+import com.pcdemo.cmd.formdemo.GetFormDemoCmd;
+import com.pcdemo.cmd.reportdemo.GetRadioAndEchartDemoCmd;
+import com.pcdemo.cmd.weatable.GetConditionDemoCmd;
+import com.pcdemo.cmd.weatable.GetWeaTableDemoCmd;
 import com.pcdemo.service.PCDemoService;
 
 
@@ -18,7 +21,7 @@ public class PCDemoServiceImpl extends Service implements PCDemoService {
 
     @Override
     public Map<String, Object> getFormDemo(Map<String, Object> params) {
-        return commandExecutor.execute(new GetFormDemoCmd(user,params));
+        return commandExecutor.execute(new com.engine.demo.cmd.formdemo.GetFormDemoCmd(user,params));
     }
 
     @Override
@@ -26,4 +29,18 @@ public class PCDemoServiceImpl extends Service implements PCDemoService {
         return commandExecutor.execute(new SaveFormDemoCmd(user,params));
     }
 
+    @Override
+    public Map<String, Object> getRadioAndEchartDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new GetRadioAndEchartDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> getConditionDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new GetConditionDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> getWeaTableDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new GetWeaTableDemoCmd(user,params));
+    }
 }

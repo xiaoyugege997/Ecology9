@@ -17,4 +17,25 @@ public interface PCDemoService {
      * @return
      */
     Map<String, Object> saveFormDemo(Map<String, Object> params);
+
+    /**
+     *获取WeaRadioGroup条件组和WeaEchart图表
+     * @param params
+     * @return
+     */
+    Map<String, Object> getRadioAndEchartDemo(Map<String, Object> params);
+
+    /**
+     *获取高级搜索条件
+     * @param params
+     * @return
+     */
+    Map<String, Object> getConditionDemo(Map<String, Object> params);
+
+    /**
+     *获取webtable的值
+     * @param params
+     * @return
+     */
+    Map<String, Object> getWeaTableDemo(Map<String, Object> params);
 }

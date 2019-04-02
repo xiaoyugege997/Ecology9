@@ -1,4 +1,4 @@
-package com.pcdemo.cmd;
+package com.pcdemo.cmd.formdemo;
 
 import com.engine.common.biz.AbstractCommonCommand;
 import com.engine.common.entity.BizLogContext;
