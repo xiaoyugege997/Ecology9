@@ -53,4 +53,11 @@ public interface PCDemoService {
      * @return
      */
     Map<String, Object> getWeaTableDemo(Map<String, Object> params);
+
+    /**
+     *获取weatree的值
+     * @param params
+     * @return
+     */
+    Map<String, Object> getWeaTreeDemo(Map<String, Object> params);
 }
