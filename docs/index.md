@@ -282,13 +282,13 @@ http {
 title: demo001（标题不要过长）
 order: 0
 demos:
-  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/baseForm（预览地址）
+  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/baseForm（预览地址）
     title: 基础表单（标题）
     order: 0
-  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/BaseTable
+  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/BaseTable
     title: 基础表格
     order: 1
-  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/EditTable
+  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/EditTable
     title: 可编辑表格
     order: 2
 ---
