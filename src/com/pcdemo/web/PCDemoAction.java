@@ -229,4 +229,29 @@ public class PCDemoAction {
     }
 
 
+    /**
+     * 获取weaTab
+     * @param request
+     * @param response
+     * @return
+     */
+    @GET
+    @Path("/getWeaTabDemo")
+    @Produces({MediaType.TEXT_PLAIN})
+    public String getWeaTabDemo(@Context HttpServletRequest request, @Context HttpServletResponse response){
+        Map<String, Object> apidatas = new HashMap<String, Object>();
+        try {
+            //获取当前用户
+            User user = HrmUserVarify.getUser(request, response);
+            apidatas.putAll(getService(user).getWeaTabDemo(ParamUtil.request2Map(request)));
+            apidatas.put("api_status", true);
+        } catch (Exception e) {
+            e.printStackTrace();
+            apidatas.put("api_status", false);
+            apidatas.put("api_errormsg", "catch exception : " + e.getMessage());
+        }
+        return JSONObject.toJSONString(apidatas);
+    }
+
+
 }

@@ -6,6 +6,7 @@ import com.pcdemo.cmd.formdemo.DeleteFormDemoCmd;
 import com.pcdemo.cmd.formdemo.GetFormDemoCmd;
 import com.pcdemo.cmd.formdemo.UpdateFormDemoCmd;
 import com.pcdemo.cmd.reportdemo.GetRadioAndEchartDemoCmd;
+import com.pcdemo.cmd.weatab.GetWeaTabDemoCmd;
 import com.pcdemo.cmd.weatable.GetConditionDemoCmd;
 import com.pcdemo.cmd.weatable.GetWeaTableDemoCmd;
 import com.pcdemo.cmd.weatree.GetWeaTreeDemoCmd;
@@ -60,5 +61,10 @@ public class PCDemoServiceImpl extends Service implements PCDemoService {
     @Override
     public Map<String, Object> getWeaTreeDemo(Map<String, Object> params) {
         return commandExecutor.execute(new GetWeaTreeDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> getWeaTabDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new GetWeaTabDemoCmd(user,params));
     }
 }
