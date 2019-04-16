@@ -7,14 +7,11 @@ import { WeaSwitch, WeaForm } from 'comsMobx';
 import { WeaTop, WeaTab, WeaSearchGroup, WeaFormItem, WeaTable } from 'ecCom';
 
 import data from './data/baseTable'; // table数据
+import { getSearchs } from '../util'; // 渲染form数据的方法：因为多个页面都会使用，所以抽的公共方法在util中
 const { columns, dataSource, condition } = data;
 
 class BaseTableStore {
   @observable form = new WeaForm(); // 高级搜索form
-  @action
-  getFormParams() { // 获取高级搜索form数据
-    return this.form.getFormParams();
-  }
 }
   
 const baseTableStore = new BaseTableStore();
@@ -35,51 +32,12 @@ export default class BaseTable extends React.Component {
     form.initFormFields(condition);
   }
 
-  // 渲染高级搜索form: 一般对form的渲染都统一使用该方法
-  getSearchs = () => {
-    const { form } = baseTableStore;
-    const { isFormInit } = form;
-    const formParams = form.getFormParams();
-    let group = [];
-    isFormInit && condition && condition.map(c =>{
-      let items = [];
-      c.items.map(fields => {
-        items.push({
-          com:(
-            <WeaFormItem
-              label={`${fields.label}`} // label 标签的文本
-              labelCol={{span: `${fields.labelcol}`}} // label标签占一行比例
-              wrapperCol={{span: `${fields.fieldcol}`}} // 右侧控件占一行比例
-              error={form.getError(fields)} // 错误提示: 处理表单中有必填项,保存的校验
-              tipPosition="bottom" // 错误提示的显示位置: top/bottom
-            >
-              <WeaSwitch
-                fieldConfig={fields}
-                form={form}
-                formParams={formParams}
-              />
-            </WeaFormItem>),
-          colSpan:1,
-        })
-      });
-      group.push(
-        <WeaSearchGroup
-          col={2} // 高级搜索列布局列数：这里2列显示
-          needTigger={true} // 是否开启收缩	
-          //title={c.title} // 高级搜索标题： 一般只有一个组的时候不需要显示
-          showGroup={c.defaultshow} // 是否开启面板
-          items={items} // 条目数组数据
-        />)
-    });
-    return group;
-  }
-
   // 高级搜索查询
   onSearch = () => {
-    const { form, getFormParams } = editTableStore;
-    const formParams = getFormParams();
+    const { form } = baseTableStore;
+    const formParams = form.getFormParams();
     let curDatas = this.state.datas;
-    // 这里就模拟下标题的过滤
+    // 这里只是模拟下标题的过滤 -- 其他数据顾虑同理
     if (formParams.title !== '') {
       curDatas = curDatas.filter(v => v.title.toUpperCase().indexOf(formParams.title.toUpperCase()) > -1);
     }
@@ -117,7 +75,7 @@ export default class BaseTable extends React.Component {
             searchType={['base', 'advanced']} // base：基础搜索框 advanced：显示高级搜索按钮
             showSearchAd={this.state.showSearchAd} // 是否展开高级搜索面板
             setShowSearchAd={bool => this.setState({ showSearchAd: bool })} //高级搜索面板受控
-            searchsAd={this.getSearchs()} // 高级搜索内部数据
+            searchsAd={getSearchs(form, condition, 2)} // 高级搜索内部数据
             buttonsAd={adBtn} // 高级搜索内部按钮
             onSearch={this.onSearch} // 点搜索按钮时的回调
             onSearchChange={v => form.updateFields({ title: v })} // 在搜索框中输入的文字改变时的回调: 这里需要同步高级搜索和外部搜索框的值

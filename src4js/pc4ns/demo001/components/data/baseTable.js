@@ -4,47 +4,62 @@ export default {// 一下的配置均可参考antd的table配置
     {
       key: '1', // 数据唯一标识
       title: '主题1', // 行title值
-      name: '许英', // 行name
+      nameId: '8729', // name对应浏览按钮的id
+      name: '李妍-yhx', // 行name
       time: '2019-03-29', // 行time
       order: 1, // 行order
+      statusId: '1', // status 对应的下拉框的selectKey
       status: '已读', // 行status
-      flow: '相关流程1',
+      flowId: '558067', // flow 对应浏览按钮的id
+      flow: '即时提醒数据1', // 行 flow
     }, 
     {
       key: '2',
       title: '主题2',
-      name: '许英',
+      nameId: '8729',
+      name: '李妍-yhx',
       time: '2019-01-10',
       order: 2,
+      statusId: '0',
       status: '未读',
-      flow: '相关流程2',
+      flowId: '558067',
+      flow: '即时提醒数据1',
     },
     {
       key: '3',
       title: '主题3',
-      name: '许英',
+      nameId: '8729',
+      name: '李妍-yhx',
       time: '2019-02-29',
       order: 3,
+      statusId: '1',
       status: '已读',
-      flow: '相关流程3',
+      flowId: '558067',
+      flow: '即时提醒数据1',
     },
     {
       key: '4',
       title: '主题4',
-      name: '许英',
+      nameId: '8729',
+      name: '李妍-yhx',
       time: '2015-02-29',
       order: 4,
+      statusId: '1',
       status: '已读',
-      flow: '相关流程4',
+      flowId: '558067',
+      flow: '即时提醒数据1',
     },
     {
       key: '5',
       title: '主题5',
-      name: '许英',
+      nameId: '8729',
+      name: '李妍-yhx',
       time: '2017-10-01',
       order: 5,
+      statusId: '1',
       status: '已读',
-      flow: '相关流程5',
+      flowId: '558067',
+      flow: '即时提醒数据1',
     },
   ],
 
@@ -92,7 +107,7 @@ export default {// 一下的配置均可参考antd的table配置
   // form: 高级搜索内部数据
   condition: [
     {
-      title: "基本条件",
+      // title: "基本条件", // 不需要的时候不配置
       items: [
         {
           label: "自定义标题",
