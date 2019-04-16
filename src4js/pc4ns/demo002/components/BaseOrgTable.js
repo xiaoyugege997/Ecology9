@@ -84,7 +84,6 @@ export default class BaseOrgTable extends React.Component {
                 }} // 树节点的点击回调
               />
             )}
-            onCollapse={showLeft => console.log('showLeft:', showLeft)}
           >
             <WeaTab
               searchType={['base', 'advanced']} // base：基础搜索框 advanced：显示高级搜索按钮
