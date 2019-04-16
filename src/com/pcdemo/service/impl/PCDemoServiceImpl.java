@@ -10,6 +10,9 @@ import com.pcdemo.cmd.weatab.GetWeaTabDemoCmd;
 import com.pcdemo.cmd.weatable.GetConditionDemoCmd;
 import com.pcdemo.cmd.weatable.GetWeaTableDemoCmd;
 import com.pcdemo.cmd.weatree.GetWeaTreeDemoCmd;
+import com.pcdemo.cmd.workflowanlademo.WorkFlowAnalConditionDemoCmd;
+import com.pcdemo.cmd.workflowanlademo.WorkFlowAnalDataDemoCmd;
+import com.pcdemo.cmd.workflowdemo.*;
 import com.pcdemo.service.PCDemoService;
 
 
@@ -66,5 +69,45 @@ public class PCDemoServiceImpl extends Service implements PCDemoService {
     @Override
     public Map<String, Object> getWeaTabDemo(Map<String, Object> params) {
         return commandExecutor.execute(new GetWeaTabDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowConditionDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowConditionDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowWeaTableDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowWeaTableDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowAddDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowAddDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowDelDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowDelDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowEditDemoCmd(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowEditDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowFormDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowFormDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowAnalConditionDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowAnalConditionDemoCmd(user,params));
+    }
+
+    @Override
+    public Map<String, Object> workFlowAnalDataDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WorkFlowAnalDataDemoCmd(user,params));
     }
 }

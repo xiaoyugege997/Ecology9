@@ -117,7 +117,6 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_textarea.setColSpan(2);
         demo_textarea.setFieldcol(12);
         demo_textarea.setLabelcol(6);
-        demo_inputsearch.setViewAttr(3);
         demo_textarea.setIsQuickSearch(true);
         demo_textarea.setLabel("多行文本框");
         inputItems.add(demo_textarea);
@@ -128,6 +127,7 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_browser.setColSpan(2);
         demo_browser.setFieldcol(12);
         demo_browser.setLabelcol(6);
+        demo_browser.setViewAttr(3);
         demo_browser.setIsQuickSearch(false);
         demo_browser.setLabel("浏览按钮");
         demo_browser.setRules("required|string");
@@ -251,7 +251,6 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_select.setLabelcol(6);
         demo_select.setIsQuickSearch(false);
         demo_select.setLabel("下拉选择框");
-        demo_select.setRules("required");
         selectItems.add(demo_select);
 
         //check框
@@ -271,10 +270,9 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_switch.setColSpan(2);
         demo_switch.setFieldcol(12);
         demo_switch.setLabelcol(6);
-        demo_checkbox.setViewAttr(3);
+        demo_checkbox.setViewAttr(2);
         demo_switch.setIsQuickSearch(false);
         demo_switch.setLabel("switch框");
-        demo_switch.setRules("required");
         selectItems.add(demo_switch);
 
         addGroups.add(new SearchConditionGroup("选择框类",true,selectItems));
@@ -314,6 +312,7 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_upload.setIsQuickSearch(false);
         demo_upload.setLabel("附件上传");
         demo_upload.setRules("required");
+        demo_upload.setViewAttr(3);
         demo_upload.setUploadUrl("/api/doc/upload/uploadFile");
         demo_upload.setCategory("string");
         otherItems.add(demo_upload);
@@ -326,6 +325,7 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_taggroup.setLabelcol(6);
         demo_taggroup.setIsQuickSearch(false);
         demo_taggroup.setLabel("标签组");
+        demo_taggroup.setViewAttr(3);
         demo_taggroup.setRules("required|string");
         otherItems.add(demo_taggroup);
         addGroups.add(new SearchConditionGroup("其他",true,otherItems));
