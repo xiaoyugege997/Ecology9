@@ -3,8 +3,8 @@ import { inject, observer } from 'mobx-react';
 import { observable, action } from 'mobx';
 
 import { Button } from 'antd';
-import { WeaSwitch, WeaForm } from 'comsMobx';
-import { WeaTop, WeaTab, WeaSearchGroup, WeaFormItem, WeaTable } from 'ecCom';
+import { WeaForm } from 'comsMobx';
+import { WeaRightMenu, WeaTop, WeaTab, WeaTable } from 'ecCom';
 
 import data from './data/baseTable'; // table数据
 import { getSearchs } from '../util'; // 渲染form数据的方法：因为多个页面都会使用，所以抽的公共方法在util中
@@ -59,15 +59,25 @@ export default class BaseTable extends React.Component {
   render() {
     const { form } = baseTableStore;
     const { datas } = this.state;
+    const collectParams = { // 收藏功能配置
+      favname: '基础列表',
+      favouritetype: 1,
+      objid: 0,
+      link: 'wui/index.html#/ns_demo001/baseTable',
+      importantlevel: 1,
+    };
     const adBtn = [ // 高级搜索内部按钮
       <Button type="primary" onClick={this.onSearch}>搜索</Button>,
       <Button type="ghost" onClick={this.onReset}>重置</Button>,
       <Button type="ghost" onClick={this.onCancel}>取消</Button>,
     ];
     return (
-      <div>
+      <WeaRightMenu
+        datas={[]} // 右键菜单
+        collectParams={collectParams} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
+      >
         <WeaTop
-          title="表单-高级搜搜" // 文字
+          title="基础列表" // 文字
           icon={<i className='icon-coms-meeting' />} // 左侧图标
           iconBgcolor='#F14A2D' // 左侧图标背景色
         >
@@ -86,7 +96,7 @@ export default class BaseTable extends React.Component {
             dataSource={datas} // 数据数组
           />
         </WeaTop>
-      </div>
+      </WeaRightMenu>
     )
   }
 }

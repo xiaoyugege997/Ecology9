@@ -11,10 +11,10 @@ const getLabel = WeaLocaleProvider.getLabel;
 export class BaseFormStore {
   @observable form = new WeaForm(); // nrew 一个form
   @observable logStore = new LogStore();
-  @observable formDatas = []; // 存储后台得到的form数据
+  @observable condition = []; // 存储后台得到的form数据
   @observable saveLoading = false; // 保存状态处理：保证保存的时候接口只走一次
   @observable loading = true; // 页面初始化的loading状态：数据加载成功前后前使用
-  @observable hasRight = false; // 判断用户是有权限查看当前页面： 没有权限渲染无权限页面，有权限渲染数据
+  @observable hasRight = true; // 判断用户是有权限查看当前页面： 没有权限渲染无权限页面，有权限渲染数据
   @observable logVisible = false; // 控制日志弹框的显影
 
   @action // 初始化操作： 一般用来初始化获取后台数据
@@ -28,9 +28,8 @@ export class BaseFormStore {
       this.loading = false;
       this.hasRight = result.hasRight;
       if (result.hasRight) {
-        this.form = new WeaForm();
-        this.formDatas = result.items;
-        this.form.initFormFields(result.items);
+        this.condition = result.condition;
+        this.form.initFormFields(result.condition);
       }
     }));
   }
