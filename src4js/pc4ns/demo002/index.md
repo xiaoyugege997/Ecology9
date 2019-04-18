@@ -43,8 +43,8 @@ demos:
 
 3、说明：
   [当前案例代码](https://gitee.com/weaver_cs/ecology-9-demo/tree/master/src4js/pc4ns/demo002)
+  apis: 引用的后端接口
   components: 组件
-  
   stores: 数据存储
   style: 样式目录，公共样式放在了index.less文件。使用的时候一般每个单独的模块有一个单独的less文件。注意命名规范
   util: 存放公共的方法
@@ -65,8 +65,8 @@ demos:
 
 3、说明：
   [当前案例代码](https://gitee.com/weaver_cs/ecology-9-demo/tree/master/src4js/pc4ns/demo002)
+  apis: 引用的后端接口
   components: 组件
-  
   stores: 数据存储
   style: 样式目录，公共样式放在了index.less文件。使用的时候一般每个单独的模块有一个单独的less文件。注意命名规范
   util: 存放公共的方法

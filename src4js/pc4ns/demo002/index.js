@@ -12,7 +12,7 @@ import Chart from './components/Chart';
 import Report from './components/Report';
 
 import stores from './stores';
-import './style';
+import './style/index';
 
 // 读取系统多语言配置
 let getLocaleLabel = WeaLocaleProvider.getLocaleLabel.bind(this, 'ns_demo002');
