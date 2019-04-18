@@ -106,7 +106,7 @@ export default class BaseTable extends React.Component {
     return group;
   }
 
-  // 增加编辑功能，重写columns绑定事件 (从data直接读取事件不好绑定点击事件，所以这里重写渲染)
+  // 增加编辑功能，重写columns绑定事件
   getColumns = () => {
     const newColumns = columns.map(v => {
       if (v.dataIndex === 'title') {
@@ -148,7 +148,7 @@ export default class BaseTable extends React.Component {
   // 新增
   onAdd = () => this.setState({ isCreate: true, visible: true })
 
-  // 编辑: 1、编辑弹框带出当前行数据
+  // 编辑: 带出当前行数据
   onEdit = (record) => {
     const { title, nameId, name, order, statusId, status, flowId, flow } = record;
     const { dialogForm } = editTableStore;
@@ -284,7 +284,7 @@ export default class BaseTable extends React.Component {
       }
     ];
     const collectParams = { // 收藏功能配置
-      favname: '带增删改表单',
+      favname: '可编辑列表',
       favouritetype: 1,
       objid: 0,
       link: 'wui/index.html#/ns_demo001/editTable',
@@ -302,7 +302,7 @@ export default class BaseTable extends React.Component {
           collectParams={collectParams} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
         >
           <WeaTop
-            title="表单-增删改" // 文字
+            title="列表-增删改" // 文字
             icon={<i className='icon-coms-meeting' />} // 左侧图标
             iconBgcolor='#F14A2D' // 左侧图标背景色
             buttons={btns} // 顶部按钮: 这里是保存按钮，不需要可以不显示
@@ -323,6 +323,7 @@ export default class BaseTable extends React.Component {
             />
             <WeaTable
               columns={this.getColumns()} // 表格列的配置描述
+              getColumns={this.getColumns} // 重定列各列属性(一般带编辑功能，点击第一列字段的时候需要同样打开编辑弹框)
               dataSource={datas} // 数据数组
               rowSelection={{ // 通过 rowSelection 对象表明需要行选择
                 onChange: (selectedRowKeys, selectedRows) => this.setState({ selectedRowKeys, selectedRows }),
