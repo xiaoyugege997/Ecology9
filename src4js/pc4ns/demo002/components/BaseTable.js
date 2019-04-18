@@ -56,7 +56,7 @@ export default class BaseTable extends React.Component {
 
     return (
       <WeaRightMenu
-        datas={[]} // 右键菜单
+        datas={rightMenu} // 右键菜单
         collectParams={collectParams} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
       >
         <WeaTop

@@ -57,3 +57,12 @@ export const renderNoright = () => (
     </div>
   </WeaAlertPage>
 )
+
+// 暂无数据处理
+export const renderNoData = () => (
+  <WeaAlertPage>
+    <div>
+      暂无数据
+    </div>
+  </WeaAlertPage>
+)

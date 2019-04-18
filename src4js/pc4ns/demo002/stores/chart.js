@@ -16,7 +16,7 @@ export class ChartStore {
   @action
   doInit = () => {
     this.getRadioConfig();
-    this.getEchartConfig();
+    this.getEchartConfig({ dateFrom: 1 });
   }
 
   // 获取radio条件
@@ -35,9 +35,9 @@ export class ChartStore {
 
   // WeaEchart图表数据
   @action
-  getEchartConfig = () => {
+  getEchartConfig = (params) => {
     this.loading = true;
-    API.getEchartConfig().then(action(res => {
+    API.getEchartConfig(params).then(action(res => {
       if (res.api_status) { // 接口请求成功/失败处理
         this.categories = res.data.categories;
         this.series = res.data.series;

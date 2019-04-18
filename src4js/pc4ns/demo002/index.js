@@ -9,9 +9,10 @@ import BaseTabTable from './components/BaseTabTable';
 import BaseOrgTable from './components/BaseOrgTable';
 import EditTable from './components/EditTable';
 import Chart from './components/Chart';
+import Report from './components/Report';
 
 import stores from './stores';
-import './style/index';
+import './style';
 
 // 读取系统多语言配置
 let getLocaleLabel = WeaLocaleProvider.getLocaleLabel.bind(this, 'ns_demo002');
@@ -30,6 +31,7 @@ const Routes = (
     <Route key='baseOrgTable' path='baseOrgTable' component={BaseOrgTable} />
     <Route key='editTable' path='editTable' component={EditTable} />
     <Route key='chart' path='chart' component={Chart} />
+    <Route key='report' path='report' component={Report} />
   </Route>
 );
 
