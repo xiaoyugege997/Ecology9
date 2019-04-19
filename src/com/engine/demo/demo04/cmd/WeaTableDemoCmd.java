@@ -3,8 +3,6 @@ package com.engine.demo.demo04.cmd;
 import com.cloudstore.eccom.constant.WeaBoolAttr;
 import com.cloudstore.eccom.pc.table.WeaTable;
 import com.cloudstore.eccom.pc.table.WeaTableColumn;
-import com.cloudstore.eccom.pc.table.WeaTableOperate;
-import com.cloudstore.eccom.pc.table.WeaTableOperates;
 import com.cloudstore.eccom.result.WeaResultMsg;
 import com.engine.common.biz.AbstractCommonCommand;
 import com.engine.common.entity.BizLogContext;
@@ -15,9 +13,7 @@ import weaver.general.Util;
 import weaver.hrm.HrmUserVarify;
 import weaver.hrm.User;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /*
@@ -117,17 +113,9 @@ public class WeaTableDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
             table.getColumns().add(new WeaTableColumn("20%", "类型", "type","type","com.engine.demo.demo04.cmd.WeaTableTransMethod.getType"));
             table.getColumns().add(new WeaTableColumn("20%", "创建日期", "creatertime","creatertime"));
 
-            //增加右侧操作选项
-            WeaTableOperates weaTableOperates = new WeaTableOperates();
-            List<WeaTableOperate> operateList = new ArrayList<>();
-
-            WeaTableOperate edit = new WeaTableOperate("编辑","","0");
-            WeaTableOperate delete = new WeaTableOperate("删除","","1");
-            operateList.add(edit);
-            operateList.add(delete);
-
-            weaTableOperates.setOperate(operateList);
-            table.setOperates(weaTableOperates);
+            //设置左侧check默认不存在
+            table.setCheckboxList(null);
+            table.setCheckboxpopedom(null);
 
             result.putAll(table.makeDataResult());
             result.put("hasRight", true);

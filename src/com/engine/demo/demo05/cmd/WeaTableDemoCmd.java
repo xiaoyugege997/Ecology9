@@ -106,13 +106,17 @@ public class WeaTableDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
             table.setSqlprimarykey("id");
             table.setSqlisdistinct("false");
 
-            table.getColumns().add(new WeaTableColumn("id").setDisplay(WeaBoolAttr.TRUE));   //设置为不显示
+            table.getColumns().add(new WeaTableColumn("id").setDisplay(WeaBoolAttr.FALSE));   //设置为不显示
             table.getColumns().add(new WeaTableColumn("20%", "请求标题", "requestname","requestname"));
             table.getColumns().add(new WeaTableColumn("20%", "创建人", "lastname","lastname"));
             table.getColumns().add(new WeaTableColumn("20%", "状态", "state","state","com.engine.demo.demo05.cmd.WeaTableTransMethod.testTransMethod"));
             table.getColumns().add(new WeaTableColumn("20%", "类型", "type","type","com.engine.demo.demo05.cmd.WeaTableTransMethod.getType"));
             table.getColumns().add(new WeaTableColumn("20%", "创建日期", "creatertime","creatertime"));
 
+
+            //设置左侧check默认不存在
+            table.setCheckboxList(null);
+            table.setCheckboxpopedom(null);
 
             result.putAll(table.makeDataResult());
             result.put("hasRight", true);

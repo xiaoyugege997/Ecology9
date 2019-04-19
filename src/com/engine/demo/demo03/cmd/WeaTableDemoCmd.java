@@ -104,6 +104,9 @@ public class WeaTableDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
             table.getColumns().add(new WeaTableColumn("20%", "类型", "type","type","com.engine.demo.demo03.cmd.WeaTableTransMethod.getType"));
             table.getColumns().add(new WeaTableColumn("20%", "创建日期", "creatertime","creatertime"));
 
+            //设置左侧check默认不存在
+            table.setCheckboxList(null);
+            table.setCheckboxpopedom(null);
 
             result.putAll(table.makeDataResult());
             result.put("hasRight", true);
