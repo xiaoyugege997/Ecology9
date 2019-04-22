@@ -429,5 +429,13 @@ module.exports = {
     { 'weaSapIntegrationPublic':'weaSapIntegrationPublic'},
     // 非标
     { 'weansDemo001': 'weansDemo001' },
+    { 'weansDemo01': 'weansDemo01' },
+    { 'weansDemo02': 'weansDemo02' },
+    { 'weansDemo03': 'weansDemo03' },
+    { 'weansDemo04': 'weansDemo04' },
+    { 'weansDemo05': 'weansDemo05' },
+    { 'weansDemo06': 'weansDemo06' },
+    { 'weansDemo07': 'weansDemo07' },
+    { 'weansDemo08': 'weansDemo08' },
   ]
 };

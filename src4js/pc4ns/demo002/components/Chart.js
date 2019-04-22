@@ -3,7 +3,7 @@ import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';
 import { WeaRightMenu, WeaTop, WeaNewScroll, WeaEchart, WeaRadioGroup } from 'ecCom';
 
-import { renderLoading, renderNoright } from '../util';
+import { renderLoading, renderNoright, renderNoData } from '../util';
 
 @inject('chartStore')
 @observer
@@ -25,8 +25,8 @@ class Chart extends React.Component {
   }
 
   render() {
-    const { chartStore, xdata, ydata, prefixCls } = this.props;
-    const { hasRight, loading, config, categories, series, option } = chartStore;
+    const { chartStore, prefixCls } = this.props;
+    const { hasRight, loading, config, categories, series, getEchartConfig } = chartStore;
 
     if (!hasRight && !loading) { // 无权限处理
       return renderNoright();
@@ -39,6 +39,22 @@ class Chart extends React.Component {
       link: 'wui/index.html#/ns_demo002/chart',
       importantlevel: 1,
     };
+    const option = { // echats 的选项, 具体参考ECharts官方文档
+      tooltip: {},
+      legend: {
+          data:['销量']
+      },
+      xAxis: {
+          data: toJS(categories)
+      },
+      yAxis: {},
+      series: [{
+          name: '销量',
+          type: 'bar',
+          data: toJS(series)
+      }],
+      color: ['#00A9FF'],
+    }
 
     return (
       <WeaRightMenu
@@ -54,21 +70,23 @@ class Chart extends React.Component {
           dropMenuProps={{ collectParams }} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
         >
           <WeaNewScroll height='100%'>
-            <div calssName={`${prefixCls}-radioG`}>
+            <div className={`${prefixCls}-radioG`}>
               <WeaRadioGroup
                 config={config}
-                onChange={(params)=> {console.log('params', params)}}
+                onChange={params=> getEchartConfig(params)}
               />
             </div>
-            <div calssName={`${prefixCls}-echart`}>
-              <div calssName={`${prefixCls}-echart-head`} style={{ margin: 12 }}>EChart示列图表</div>
-              {loading ? renderLoading() : <WeaEchart
-                ref={ref => this.chartRef = ref}
-                chartName=''
-                categories={categories}
-                series={series}
-                // chartAction={this.chartAction}
-              />}
+            <div className={`${prefixCls}-echart`}>
+              <div className={`${prefixCls}-echart-head`}>EChart示列图表</div>
+              <div className={`${prefixCls}-echart-content`}>
+                {loading ? renderLoading() : !series ? renderNoData() : 
+                  <WeaEchart
+                    ref={ref => this.chartRef = ref}
+                    option={option}
+                    useDefault={false}
+                  />
+                }
+              </div>
             </div>
           </WeaNewScroll>
         </WeaTop>

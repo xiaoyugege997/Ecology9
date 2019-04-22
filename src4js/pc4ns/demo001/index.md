@@ -5,10 +5,10 @@ demos:
   - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/baseForm
     title: 基础表单
     order: 0
-  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/baseTable
+  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/baseTable
     title: 基础列表
     order: 1
-  - path: /spa/nonstandard/demo001/index.html#/ns_demo001/editTable
+  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/editTable
     title: 可编辑列表
     order: 2
 ---
