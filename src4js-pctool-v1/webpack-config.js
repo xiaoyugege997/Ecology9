@@ -44,18 +44,18 @@ let config = {
 };
 
 config = {
-  entry: '../src4js/2018s/dyf/index.js',
-  entry4single: '../src4js/2018s/dyf/single.js',
-  entry4debug: '../src4js/2018s/dyf/debug.js',
-  buildPath: '../spa_test/2018s/dyf/static',
-  servedPath: '/spa_test/2018s/dyf/static',
+  entry: '../src4js/pc4ns/demo01/index.js',
+  entry4single: '../src4js/pc4ns/demo01/single.js',
+  entry4debug: '../src4js/pc4ns/demo01/debug.js',
+  buildPath: '../ecology/spa/nonstandard/demo01',
+  servedPath: '/ecology/spa/nonstandard/demo01/',
   cssName: 'index.css',
   jsName: 'index.js',
   jsSingleName: 'index4single.js',
-  htmlName: 'index_server.html',
-  htmlTemplate: 'index_server.html',
-  library: '',
-  libraryTarget: ''
+  htmlName: 'index.html',
+  htmlTemplate: 'index.html',
+  library: 'weansDemo01',
+  libraryTarget: 'umd'
 };
 
 /*
@@ -69,8 +69,7 @@ y
 */
 
 
-
-config = paths[argv.pubModule || 'ns_demo001'];
+config = paths[argv.pubModule || 'ns_demo01'];
 
 module.exports = config;
 

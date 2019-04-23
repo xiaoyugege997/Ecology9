@@ -12,6 +12,7 @@
 /build
 /out
 /.idea
+/.ecology
 
 # misc
 .DS_Store
