@@ -35,7 +35,7 @@ config = {
 ```
 config = paths[argv.pubModule || 'ns_demo01'];
 ```
-并确保导出的模块是这个文件：
+并确保导出的配置信息是最后一次定义的：
 ```
 module.exports = config;
 ```
