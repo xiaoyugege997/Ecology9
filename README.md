@@ -1,6 +1,6 @@
 # 泛微 e-cology 9.0 二次开发模板
 
-## 本地快速使用说明
+## 快速启动说明
 
 ### 1、后端开发环境配置（推荐idea）
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
