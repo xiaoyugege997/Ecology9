@@ -56,7 +56,7 @@ yarn install
 yarn build
 ```
 
-以步骤1的配置为例，编译后到此项目的ecology/spa路径下就生成了所有文件，把ecology文件复制到具体ecology运行环境中
+以步骤2的配置为例，编译后到此项目的ecology/spa路径下就生成了所有文件，把ecology文件复制到具体ecology运行环境中
 
 ### 4、 查看运行结果
 
