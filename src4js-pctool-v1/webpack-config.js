@@ -44,18 +44,18 @@ let config = {
 };
 
 config = {
-  entry: '../src4js/2018s/dyf/index.js',
-  entry4single: '../src4js/2018s/dyf/single.js',
-  entry4debug: '../src4js/2018s/dyf/debug.js',
-  buildPath: '../spa_test/2018s/dyf/static',
-  servedPath: '/spa_test/2018s/dyf/static',
+  entry: '../src4js/pc4ns/demo001/index.js',
+  entry4single: '../src4js/pc4ns/demo001/single.js',
+  entry4debug: '../src4js/pc4ns/demo001/debug.js',
+  buildPath: '../spa/nonstandard/demo001',
+  servedPath: '/spa/nonstandard/demo001/',
   cssName: 'index.css',
   jsName: 'index.js',
   jsSingleName: 'index4single.js',
-  htmlName: 'index_server.html',
-  htmlTemplate: 'index_server.html',
-  library: '',
-  libraryTarget: ''
+  htmlName: 'index.html',
+  htmlTemplate: 'index.html',
+  library: 'weansDemo001',
+  libraryTarget: 'umd'
 };
 
 /*
@@ -67,7 +67,6 @@ y
 
   可覆盖单个参数，如 config = { ...paths['workflow'], htmlTemplate: 'index_workflow.html' };
 */
-
 
 
 config = paths[argv.pubModule || 'ns_demo001'];
