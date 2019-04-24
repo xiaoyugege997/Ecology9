@@ -9,7 +9,7 @@ import { renderLoading, renderNoright, renderNoData } from '../util';
 @observer
 class Chart extends React.Component {
   static defaultProps = {
-    prefixCls: 'wea-demo002-chart' // 当前页面的基本class名
+    prefixCls: 'wea-demo07' // 当前页面的基本class名
   }
 
   componentWillMount() { // 初始化渲染页面
@@ -57,40 +57,42 @@ class Chart extends React.Component {
     }
 
     return (
-      <WeaRightMenu
-        datas={[]} // 右键菜单
-        collectParams={collectParams} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
-      >
-        <WeaTop
-          title="报表型图表" // title
-          icon={<i className='icon-coms-meeting' />} // 左侧图标
-          iconBgcolor='#F14A2D' // 左侧图标背景色
-          showDropIcon={true} // 是否显示右侧下拉按钮
-          dropMenuDatas={[]} // 下拉菜单（和页面的右键菜单相同）
-          dropMenuProps={{ collectParams }} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
+      <div className={prefixCls}>
+        <WeaRightMenu
+          datas={[]} // 右键菜单
+          collectParams={collectParams} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
         >
-          <WeaNewScroll height='100%'>
-            <div className={`${prefixCls}-radioG`}>
-              <WeaRadioGroup
-                config={config}
-                onChange={params=> getEchartConfig(params)}
-              />
-            </div>
-            <div className={`${prefixCls}-echart`}>
-              <div className={`${prefixCls}-echart-head`}>EChart示列图表</div>
-              <div className={`${prefixCls}-echart-content`}>
-                {loading ? renderLoading() : !series ? renderNoData() : 
-                  <WeaEchart
-                    ref={ref => this.chartRef = ref}
-                    option={option}
-                    useDefault={false}
-                  />
-                }
+          <WeaTop
+            title="报表型图表" // title
+            icon={<i className='icon-coms-meeting' />} // 左侧图标
+            iconBgcolor='#F14A2D' // 左侧图标背景色
+            showDropIcon={true} // 是否显示右侧下拉按钮
+            dropMenuDatas={[]} // 下拉菜单（和页面的右键菜单相同）
+            dropMenuProps={{ collectParams }} // 收藏功能: 配置之后显示 收藏、帮助、显示页面地址 这3个功能
+          >
+            <WeaNewScroll height='100%'>
+              <div className={`${prefixCls}-radioG`}>
+                <WeaRadioGroup
+                  config={config}
+                  onChange={params=> getEchartConfig(params)}
+                />
               </div>
-            </div>
-          </WeaNewScroll>
-        </WeaTop>
-      </WeaRightMenu>
+              <div className={`${prefixCls}-echart`}>
+                <div className={`${prefixCls}-echart-head`}>EChart示列图表</div>
+                <div className={`${prefixCls}-echart-content`}>
+                  {loading ? renderLoading() : !series ? renderNoData() : 
+                    <WeaEchart
+                      ref={ref => this.chartRef = ref}
+                      option={option}
+                      useDefault={false}
+                    />
+                  }
+                </div>
+              </div>
+            </WeaNewScroll>
+          </WeaTop>
+        </WeaRightMenu>
+      </div>
     );
   }
 }
