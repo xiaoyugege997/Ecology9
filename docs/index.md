@@ -37,7 +37,7 @@ $ yarn install
 
 ```js
 ├──pc4ns
-    ├── demo001           // 一般为模块名
+    ├── demo01            // 一般为模块名
         ├── apis          // 接口配置目录
         ├── components    // React 组件目录
         ├── stores        // mobx Store 目录
@@ -59,7 +59,7 @@ $ yarn install
         ├── weapath4e9.js       // 打包配置
     ├── node_modules            // 依赖安装目录（自动生成）
     ├── public                  // node server 热调试服务根路径
-        ├── demo001.html        // 特殊定制化模板
+        ├── demo01.html         // 特殊定制化模板
         ├── index.html          // 默认模板
     ├── scripts                 // 功能配置（禁止修改提交）
     ├── package.json            // 包配置文件（禁止修改提交）
@@ -72,18 +72,21 @@ $ yarn install
 
 ```js
 ns_demo001: {
-  entry: '../src4js/pc4ns/demo001/index.js',           // build 模块打包主入口（生成 jsName 文件，全局模块名 library）
-  entry4single: '../src4js/pc4ns/demo001/single.js',   // build 单页打包入口，加载 index.js 并进行 render 到根节点
-  entry4debug: '../src4js/pc4ns/demo001/debug.js',     // start 热调试入口，类似 entry4single
-  buildPath: '../spa/nonstandard/demo001',             // build 打包生成文件目录
-  servedPath: '/spa/nonstandard/demo001/',             // build 生成文件对应服务器地址，一般为 buildPath/
+  entry: '../src4js/pc4ns/demo01/index.js',            // build 模块打包主入口（生成 jsName 文件，全局模块名 library）
+  entry4single: '../src4js/pc4ns/demo01/single.js',    // build 单页打包入口，加载 index.js 并进行 render 到根节点
+  entry4debug: '../src4js/pc4ns/demo01/debug.js',      // start 热调试入口，类似 entry4single
+  buildPath: '../spa/nonstandard/demo01',              // build 打包生成文件目录
+  servedPath: '/spa/nonstandard/demo01/',              // build 生成文件对应服务器地址，一般为 buildPath/
   cssName: 'index.css',                                // build 生成 entry 引入的相关模块 css 样式文件
   jsName: 'index.js',                                  // build 生成 entry 对应压缩 js 文件
   jsSingleName: 'index4single.js',                     // build 生成 entry4single 对应压缩 js 文件
   htmlName: 'index.html',                              // start 热调试首页 html，打包模板
   htmlTemplate: 'index.html',                          // build 生成 htmlTemplate 对应文件
-  library: 'weansDemo001',                             // build 生成 entry 的全局模块名
+  library: 'weansDemo01',                              // build 生成 entry 的全局模块名
   libraryTarget: 'umd'                                 // 模块导出类型
+  copyFiles: [                                         // 复制打包后文件到 ecology 目录，便于覆盖服务器
+    {from: '../spa/nonstandard/demo01',to: '../ecology/spa/nonstandard/demo01'}
+  ]
 }
 ```
 
@@ -95,7 +98,7 @@ ns_demo001: {
 ```js
 externals: [
   // 非标
-  { 'weansDemo001': 'weansDemo001' },
+  { 'weansDemo01': 'weansDemo01' },
 ]
 ```
 
@@ -282,13 +285,13 @@ http {
 title: demo001（标题不要过长）
 order: 0
 demos:
-  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/baseForm（预览地址）
+  - path: /spa/nonstandard/demo01/index.html#/main/ns_demo001/baseForm（预览地址）
     title: 基础表单（标题）
     order: 0
-  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/BaseTable
+  - path: /spa/nonstandard/demo01/index.html#/main/ns_demo001/BaseTable
     title: 基础表格
     order: 1
-  - path: /spa/nonstandard/demo001/index.html#/main/ns_demo001/EditTable
+  - path: /spa/nonstandard/demo01/index.html#/main/ns_demo001/EditTable
     title: 可编辑表格
     order: 2
 ---
