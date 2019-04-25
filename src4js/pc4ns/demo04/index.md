@@ -4,7 +4,7 @@ order: 0
 demos:
   - path: /spa/nonstandard/demo04/index.html#/main/ns_demo04/index
     title: 基础列表(带Tab页)
-    order: 3
+    order: 0
 ---
 
 ## 基础列表-带Tab页
