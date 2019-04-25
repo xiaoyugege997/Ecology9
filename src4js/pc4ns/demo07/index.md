@@ -1,5 +1,5 @@
 ---
-title: demo07
+title: demo07 - 报表型图表
 order: 0
 demos:
   - path: /spa/nonstandard/demo07/index.html#/main/ns_demo07/index
