@@ -99,14 +99,14 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
 
 
         //密码框设置
-        SearchConditionItem demo_inputsearch = conditionFactory.createCondition(ConditionType.INPUTSEARCH,502327,"inputSearch");
-        demo_inputsearch.setColSpan(2);
-        demo_inputsearch.setFieldcol(12);
-        demo_inputsearch.setViewAttr(3);
-        demo_inputsearch.setLabel("带放大镜输入框");
-        demo_inputsearch.setRules("required");
-        demo_inputsearch.setIsQuickSearch(true);
-        inputItems.add(demo_inputsearch);
+//        SearchConditionItem demo_inputsearch = conditionFactory.createCondition(ConditionType.INPUTSEARCH,502327,"inputSearch");
+//        demo_inputsearch.setColSpan(2);
+//        demo_inputsearch.setFieldcol(12);
+//        demo_inputsearch.setViewAttr(3);
+//        demo_inputsearch.setLabel("带放大镜输入框");
+//        demo_inputsearch.setRules("required");
+//        demo_inputsearch.setIsQuickSearch(true);
+//        inputItems.add(demo_inputsearch);
 
         //多行文本框设置
         SearchConditionItem demo_textarea = conditionFactory.createCondition(ConditionType.TEXTAREA,502327, "textarea");
@@ -186,16 +186,16 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_timepicker.setRules("required");
         dateTimeItems.add(demo_timepicker);
 
-        //时间选择断
-        SearchConditionItem demo_period = conditionFactory.createCondition(ConditionType.PERIOD,502327,new String[]{"startTime","endTime"});
-        demo_period.setColSpan(2);
-        demo_period.setFieldcol(12);
-        demo_period.setLabelcol(6);
-        demo_period.setViewAttr(3);
-        demo_period.setLabel("时间区间");
-        demo_period.setRules("required");
-        demo_period.setValue(new int[]{0,23});
-        dateTimeItems.add(demo_period);
+//        //时间选择断
+//        SearchConditionItem demo_period = conditionFactory.createCondition(ConditionType.PERIOD,502327,new String[]{"startTime","endTime"});
+//        demo_period.setColSpan(2);
+//        demo_period.setFieldcol(12);
+//        demo_period.setLabelcol(6);
+//        demo_period.setViewAttr(3);
+//        demo_period.setLabel("时间区间");
+//        demo_period.setRules("required");
+//        demo_period.setValue(new int[]{0,23});
+//        dateTimeItems.add(demo_period);
 
         //联动组件
         //设置主值
@@ -224,7 +224,7 @@ public class GetFormDemoCmd extends AbstractCommonCommand<Map<String,Object>> {
         demo_selectlinkage.setColSpan(2);
         demo_selectlinkage.setFieldcol(12);
         demo_selectlinkage.setLabelcol(6);
-        demo_inputsearch.setViewAttr(3);
+//        demo_inputsearch.setViewAttr(3);
         demo_selectlinkage.setSelectLinkageDatas(map1);
         demo_selectlinkage.setLabel("联动组件");
         dateTimeItems.add(demo_selectlinkage);
