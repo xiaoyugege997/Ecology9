@@ -2,7 +2,7 @@
 
 ## 快速启动说明
 
-### 1、后端开发环境配置（推荐idea）
+### 1、后端开发环境配置（idea为例）
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
 #### （2）修改环境配置，file -> project structure -> project 安装和指定jdk1.8
 #### （3）把运行环境拷贝到/ecology目录中，准备好resin4环境（在技术门户->产品包下载->ec9安装包下载）
@@ -67,7 +67,7 @@ module.exports = config;
 ```
 
 ### 3、进行包下载以及编译
-第1步指定好位置之后，可以进行编译，需要在操作系统控制台执行命令：
+第2步指定好位置之后，可以进行编译，需要在操作系统控制台执行命令：
 
 安装nodejs，要求6.x以上
 
@@ -87,6 +87,10 @@ yarn build
 以步骤2的配置为例，编译后到此项目的ecology/spa路径下就生成了所有文件，把ecology文件复制到具体ecology运行环境中
 
 ### 4、 查看运行结果
+
+以步骤2的配置为例，地址为：/spa/nonstandard/demo01/index.html
+
+其它demo以此类推
 
 ## 开发文档在线地址
 
