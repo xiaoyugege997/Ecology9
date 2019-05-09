@@ -2,7 +2,7 @@
 
 ## 快速启动说明
 
-### 1、后端开发环境配置（idea为例）
+### 1、后端开发环境配置
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
 #### （2）修改环境配置，file -> project structure -> project 安装和指定jdk1.8
 #### （3）把运行环境拷贝到/ecology目录中，准备好resin4环境（在技术门户->产品包下载->ec9安装包下载）
@@ -69,11 +69,15 @@ module.exports = config;
 ### 3、进行包下载以及编译
 第2步指定好位置之后，可以进行编译，需要在操作系统控制台执行命令：
 
-安装nodejs，要求6.x以上
+安装[nodejs](https://nodejs.org)，要求6.x以上
 
 进入目录
 ```
 cd src4js-pctool-v1
+```
+安装yran
+```
+npm install yarn
 ```
 安装命令
 ```
