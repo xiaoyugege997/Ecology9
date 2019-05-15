@@ -5,7 +5,7 @@
 ### 1、后端开发环境配置
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
 #### （2）修改环境配置，file -> project structure -> project 安装和指定jdk1.8
-#### （3）把运行环境拷贝到/ecology目录中，准备好resin4环境（在技术门户->产品包下载->ec9安装包下载）
+#### （3）把本地demo环境拷贝到/ecology目录中，准备好resin4环境（在技术门户->产品包下载->ec9安装包下载）
 #### （4）引入e9依赖的lib，file -> project structure -> sdks /ecology/classbean、/ecology/web-inf/lib、resin4/lib
 #### （5）配置编译后目录：file -> project structure -> modules -> paths -> use module compile output path，然后保存
 ```
@@ -75,7 +75,7 @@ module.exports = config;
 ```
 cd src4js-pctool-v1
 ```
-安装yran
+安装yarn
 ```
 npm install yarn
 ```
