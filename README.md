@@ -77,7 +77,7 @@ cd src4js-pctool-v1
 ```
 安装yarn
 ```
-npm install yarn
+npm install -g yarn
 ```
 安装命令
 ```
@@ -99,3 +99,26 @@ yarn build
 ## 开发文档在线地址
 
 https://e-cloudstore.com/e9
+
+## 二开培训视频说明
+
+第一期视频：链接:https://pan.baidu.com/s/1IiSzt_wLlgWn0gT86gaUeA 密码:fr45
+
+（1）e9前后端开发环境搭建
+
+（2）e9前后端技术学习指引
+
+（3）e9下如何实现一个查询页面
+
+
+第二期视频：链接:https://pan.baidu.com/s/1yS7ViXwT4WixWiTQWWhceg 密码:gi8t
+
+（1）回顾第一期内容
+
+（2）如何调试（前端、后端）
+
+（3）如何无侵入复写样式以及简单的dom操作
+
+（4）表单开发入门
+
+（5）后端无侵入开发入门
