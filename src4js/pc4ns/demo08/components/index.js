@@ -29,7 +29,9 @@ export default class Report extends React.Component {
 
   // 导出excel: 该功能需要后端更具自己的规则定义接口
   exportExcel = () => {
-    console.log('导出excel');
+   const { reportStore: { outExcel, form } } = this.props;
+    const params = form.getFormParams();
+    outExcel(params);
   }
 
   // 搜索

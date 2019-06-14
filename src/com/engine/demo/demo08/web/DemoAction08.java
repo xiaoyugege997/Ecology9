@@ -5,6 +5,8 @@ import com.engine.common.util.ParamUtil;
 import com.engine.common.util.ServiceUtil;
 import com.engine.demo.demo08.service.DemoService08;
 import com.engine.demo.demo08.service.impl.DemoServiceImpl08;
+import org.apache.commons.lang.StringUtils;
+import weaver.general.Util;
 import weaver.hrm.HrmUserVarify;
 import weaver.hrm.User;
 
@@ -15,6 +17,9 @@ import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -76,5 +81,30 @@ public class DemoAction08 {
             apidatas.put("api_errormsg", "catch exception : " + e.getMessage());
         }
         return JSONObject.toJSONString(apidatas);
+    }
+
+    //导出报表
+    @GET
+    @Path("/weaReportOutExcel")
+    @Produces(MediaType.APPLICATION_OCTET_STREAM)
+    public Response weaReportOutExcel(@Context HttpServletRequest request, @Context HttpServletResponse response){
+        try {
+            User user = HrmUserVarify.getUser(request, response);
+            InputStream input = getService(user).WeaReportOutExcel(request,response);
+            String filename="test";
+            filename = java.net.URLEncoder.encode(filename, "UTF-8");
+            filename = StringUtils.replace(filename, "/", "");
+            filename = StringUtils.replace(filename, "%2F", "");
+            filename = StringUtils.replace(filename, "+", "%20");
+            filename = Util.formatMultiLang(filename, user.getLanguage()+"") + ".xls";
+
+            return Response
+                    .ok(input)
+                    .header("Content-disposition", "attachment;filename=" + filename)
+                    .header("Cache-Control", "no-cache").build();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+            return null;
     }
 }

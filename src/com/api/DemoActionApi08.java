@@ -1,4 +1,4 @@
-package com.api.demo.web;
+package com.api;
 
 
 import com.engine.demo.demo08.web.DemoAction08;

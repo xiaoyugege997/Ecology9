@@ -10,6 +10,7 @@ export class ReportStore {
   @observable hasRight = true; // 判断用户是有权限查看当前页面： 没有权限渲染无权限页面，有权限渲染数据
   @observable condition = []; // 搜索数据
   @observable datas = []; // 报表数据
+    @observable excel='';
 
   // 初始化操作
   @action
@@ -44,6 +45,12 @@ export class ReportStore {
       }
       this.loading = false;
     }));
+  }
+
+  @action
+  outExcel=(params)=>{
+     this.excel=encodeURI('/api/demo08/weaReportOutExcel');
+     window.location.href=`${location.origin}${this.excel}`
   }
 
 }
