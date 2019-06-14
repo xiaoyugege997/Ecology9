@@ -9,3 +9,9 @@ export const getCondition = params => {
 export const getDatas = params => {
   return WeaTools.callApi('/api/demo08/weaReportDemo', 'GET', params);
 };
+
+
+//导出
+export const outExcel = params => {
+    return WeaTools.callApi('/api/demo08/weaReportOutExcel', 'GET', params);
+};

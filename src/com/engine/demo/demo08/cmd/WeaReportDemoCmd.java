@@ -50,15 +50,7 @@ public class WeaReportDemoCmd extends AbstractCommonCommand<Map<String,Object>> 
         List<Object> list = new ArrayList<>();
 
 
-        /**
-         *
-         */
-        String year =  Util.null2String(params.get("year"));
-        String company =  Util.null2String(params.get("company"));
-        if(!StringUtils.equals(year,"2019") && StringUtils.isBlank(company)){
-            apidatas.put("data",list);
-            return apidatas;
-        }
+
 
 
         /**
