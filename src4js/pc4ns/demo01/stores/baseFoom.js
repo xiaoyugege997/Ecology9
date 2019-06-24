@@ -35,10 +35,11 @@ export class BaseFormStore {
   }
 
   @action // 保存
-  saveForm = (params) => {
+  saveForm = () => {
     this.form.validateForm().then(action(f=>{ // 表单的校验: 直接使用form的validateForm方法即可
       if (f.isValid) { // 校验听过: 走保存接口
         this.saveLoading = true;
+        const params = this.form.getFormParams();
         API.saveForm(params).then(action(
           result => {
             this.saveLoading = false
