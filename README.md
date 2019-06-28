@@ -1,6 +1,42 @@
-# 泛微 e-cology 9.0 二次开发模板
+**_````# 泛微 e-cology 9.0 二次开发模板
 
 ## 快速启动说明
+
+### 写在前面
+#### 目前包含以下开发模板，并附带源代码路径
+#### 此后的步骤是从后端开发环境搭建到前端开发环境搭建的整个过程
+（1）纯表单，添加保存包括后台：
+<br/>前端 src4js/pc4ns/demo01
+<br/>后端 src/engine/demo/demo01
+<br/>
+（2）纯表单（带级联）：
+<br/>前端 src4js/pc4ns/demo02
+<br/>后端 src/engine/demo/demo02
+<br/>
+（3）纯列表（带查询）：
+<br/>前端 src4js/pc4ns/demo03
+<br/>后端 src/engine/demo/demo03
+<br/>
+（4）纯列表（带查询、带树）：
+<br/>前端 src4js/pc4ns/demo04
+<br/>后端 src/engine/demo/demo04
+<br/>
+（5）纯列表（带查询、带tab）：
+<br/>前端 src4js/pc4ns/demo05
+<br/>后端 src/engine/demo/demo05
+<br/>
+（6）报表型列表（带查询），字段多的时候滚动方式：
+<br/>前端 src4js/pc4ns/demo06
+<br/>后端 src/engine/demo/demo06
+<br/>
+（7）报表型图表（带查询）：
+<br/>前端 src4js/pc4ns/demo07
+<br/>后端 src/engine/demo/demo07
+<br/>
+（8）完整增删改：
+<br/>前端 src4js/pc4ns/demo08
+<br/>后端 src/engine/demo/demo08
+<br/>
 
 ### 1、后端开发环境配置
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
@@ -121,4 +157,5 @@ https://e-cloudstore.com/e9
 
 （4）表单开发入门
 
-（5）后端无侵入开发入门
+（5）后端无侵入开发入门**_
+````
