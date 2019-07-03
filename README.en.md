@@ -33,7 +33,7 @@
 <br/>前端 src4js/pc4ns/demo07
 <br/>后端 src/engine/demo/demo07
 <br/>
-（8）完整增删改：
+（8）完整增删改(带导出)：
 <br/>前端 src4js/pc4ns/demo08
 <br/>后端 src/engine/demo/demo08
 <br/>
