@@ -132,6 +132,17 @@ yarn build
 
 其它demo以此类推
 
+### 5、 其它选项
+
+如果需要配置新模块请修改：
+/sr4js-pctool-v1/webpack.config.prod.js、/sr4js-pctool-v1/webpack.config.dev.js
+下的externals参数
+
+如果需要支持打包后显示console内容，请修改：
+/sr4js-pctool-v1/webpack.config.prod.js、/sr4js-pctool-v1/webpack.config.dev.js
+drop_console参数为false，但一定注意更新生产环境时，要去除所有console，建议打开
+
+
 ## 开发文档在线地址
 
 https://e-cloudstore.com/e9
@@ -204,6 +215,6 @@ https://e-cloudstore.com/e9
 
 2、进入代码编辑器地址为：/ecode
 
-3、导入附件zip，里面包含了最新案例
+3、导入附件zip，里面包含了最新案例，zip位于/resource下
 
 4、参考案例并根据案例的注释向导进行开发
