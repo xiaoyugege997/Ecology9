@@ -215,6 +215,6 @@ https://e-cloudstore.com/e9
 
 2、进入代码编辑器地址为：/ecode
 
-3、导入附件zip，里面包含了最新案例，zip下载地址：https://gitee.com/weaver_cs/ecology-9-demo/raw/master/resource/Examples.zip
+3、导入附件zip，里面包含了最新案例，zip下载地址：https://gitee.com/weaver_cs/ecology-9-demo/raw/master/resource
 
 4、参考案例并根据案例的注释向导进行开发
