@@ -211,7 +211,7 @@ https://e-cloudstore.com/e9
 
 三、如何使用
 
-1、进入下载地址下载部署：https://e-cloudstore.com/files/ecology_dev.zip（kb1906以上版本默认包含，其它版本需要单独下载）
+1、进入下载地址下载部署：https://e-cloudstore.com/files/ecology_dev.zip（建议保持最新版，会陆续发布新sdk，ecology建议搭配kb1906+）
 
 2、进入代码编辑器地址为：/ecode
 
