@@ -2,7 +2,7 @@
 
 ## 快速启动说明
 
-### 1、后端开发环境配置
+### 1、后端开发环境搭建
 #### （1）指定前端源码目录，右键src -> mark directory as -> sources root
 #### （2）修改环境配置，file -> project structure -> project 安装和指定jdk1.8
 #### （3）把本地demo环境拷贝到/ecology目录中，准备好resin4环境（在技术门户->产品包下载->ec9安装包下载）
@@ -38,7 +38,7 @@
 #### （8）启动resin进入开发环境，如果没有成功部署ec环境到本地的，可以手工拷贝编译后的/ecology目录到服务器
 
 
-### 2、前端开发环境（代码编辑器）
+### 2、前端开发环境搭建（代码编辑器）
 
 一、代码编辑器介绍
 
@@ -94,7 +94,7 @@ https://gitee.com/weaver_cs/ecology-9-demo/tree/master/resource
 
 4、参考案例并根据案例的注释向导进行开发，后续会在开发案例中提供markdown
 
-5、开发过程中清搭配组件库，文档总入口为： 
+5、开发过程中请搭配组件库，文档总入口为： 
 https://e-cloudstore.com/e9
 
 
