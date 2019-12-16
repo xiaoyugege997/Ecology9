@@ -1,4 +1,4 @@
-package com.pcdemo.cmd.workflowdemo;
+package com.engine.demo.demo06.cmd.workflowdemo;
 
 import com.cloudstore.eccom.constant.WeaBoolAttr;
 import com.cloudstore.eccom.pc.table.WeaTable;
