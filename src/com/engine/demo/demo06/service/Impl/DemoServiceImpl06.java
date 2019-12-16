@@ -43,4 +43,9 @@ public class DemoServiceImpl06 extends Service implements DemoService06 {
     public Map<String, Object> weatableEditDemo(Map<String, Object> params) {
         return commandExecutor.execute(new WeatableEditDemoCmd(user,params));
     }
+
+    @Override
+    public Map<String, Object> ImpExcelDemo(Map<String, Object> params) {
+        return commandExecutor.execute(new WeatableImpExcelDemoCmd(user,params));
+    }
 }

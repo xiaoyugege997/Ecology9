@@ -1,4 +1,4 @@
-package com.pcdemo.cmd.workflowdemo;
+package com.engine.demo.demo06.cmd.workflowdemo;
 
 import com.engine.common.biz.AbstractCommonCommand;
 import com.engine.common.entity.BizLogContext;

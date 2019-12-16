@@ -46,5 +46,12 @@ public interface DemoService06 {
      */
     Map<String,Object> weatableEditDemo(Map<String, Object> params);
 
+    /**
+     * 导入
+     * @param params
+     * @return
+     */
+    Map<String, Object> ImpExcelDemo(Map<String, Object> params);
+
 
 }
