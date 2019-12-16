@@ -36,7 +36,13 @@ public class WeaReportDemoCmd extends AbstractCommonCommand<Map<String,Object>> 
 
         //权限校验
         Map<String, Object> apidatas = new HashMap<String, Object>();
-        if(!HrmUserVarify.checkUserRight("LogView:View", user)){
+        //角色判断参考代码
+//        if(!HrmUserVarify.checkUserRight("LogView:View", user)){
+//            apidatas.put("hasRight", false);
+//            return apidatas;
+//        }
+
+        if (null == user){
             apidatas.put("hasRight", false);
             return apidatas;
         }
